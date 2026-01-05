@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scentimental | Your Cart</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Cart Page Styles */
+        .cart-page {
+            padding: 100px 0 60px;
+        }
+        
+        .cart-container {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 40px;
+            margin-top: 40px;
+        }
+        
+        @media (max-width: 992px) {
+            .cart-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Cart Items */
+        .cart-items {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+        
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--light-gray);
+        }
+        
+        .cart-header h2 {
+            color: var(--chocolate);
+            font-size: 1.8rem;
+        }
+        
+        .empty-cart {
+            text-align: center;
+            padding: 60px 20px;
+        }
+        
+        .empty-cart i {
+            font-size: 4rem;
+            color: var(--light-gray);
+            margin-bottom: 20px;
+        }
+        
+        .empty-cart h3 {
+            color: var(--chocolate);
+            margin-bottom: 15px;
+        }
+        
+        .empty-cart p {
+            color: var(--brown);
+            margin-bottom: 25px;
+        }
+        
+        .cart-item {
+            display: grid;
+            grid-template-columns: 120px 1fr 150px 150px;
+            gap: 20px;
+            padding: 25px 0;
+            border-bottom: 1px solid var(--light-gray);
+            align-items: center;
+        }
+        
+        @media (max-width: 768px) {
+            .cart-item {
+                grid-template-columns: 80px 1fr;
+                grid-template-rows: auto auto;
+                gap: 15px;
+            }
+        }
+        
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+        
+        .cart-item-img {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #f9f5f0, #f0f4f8);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .cart-item-img img {
+            width: 80%;
+            height: 80%;
+            object-fit: contain;
+        }
+        
+        .cart-item-info h3 {
+            color: var(--chocolate);
+            margin-bottom: 5px;
+            font-size: 1.3rem;
+        }
+        
+        .cart-item-info p {
+            color: var(--brown);
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+        }
+        
+        .item-size {
+            display: inline-block;
+            padding: 3px 10px;
+            background: var(--light-gray);
+            border-radius: 15px;
+            font-size: 0.85rem;
+            color: var(--chocolate);
+        }
+        
+        .item-quantity {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .quantity-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--light-gray);
+            border: none;
+            color: var(--chocolate);
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .quantity-btn:hover {
+            background: var(--gold);
+            color: var(--cream);
+        }
+        
+        .quantity-input {
+            width: 50px;
+            text-align: center;
+            border: 2px solid var(--light-gray);
+            border-radius: 5px;
+            padding: 5px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem;
+            color: var(--chocolate);
+        }
+        
+        .item-price {
+            text-align: center;
+        }
+        
+        .price-amount {
+            color: var(--gold);
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+        
+        .remove-btn {
+            background: none;
+            border: none;
+            color: var(--brown);
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+        
+        .remove-btn:hover {
+            color: #dc3545;
+        }
+        
+        /* Cart Summary */
+        .cart-summary {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            height: fit-content;
+            position: sticky;
+            top: 120px;
+        }
+        
+        .summary-title {
+            color: var(--chocolate);
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--light-gray);
+        }
+        
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            color: var(--brown);
+        }
+        
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid var(--light-gray);
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--chocolate);
+        }
+        
+        .total-amount {
+            color: var(--gold);
+        }
+        
+        /* Shipping Options */
+        .shipping-options {
+            margin: 30px 0;
+            padding: 25px;
+            background: linear-gradient(135deg, rgba(184, 115, 51, 0.05), rgba(214, 162, 94, 0.08));
+            border-radius: 15px;
+        }
+        
+        .shipping-title {
+            color: var(--chocolate);
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .shipping-option {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px;
+            background: var(--white);
+            border-radius: 10px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .shipping-option:hover {
+            border-color: var(--light-gray);
+        }
+        
+        .shipping-option.selected {
+            border-color: var(--gold);
+            background: linear-gradient(135deg, rgba(184, 115, 51, 0.05), rgba(214, 162, 94, 0.1));
+        }
+        
+        .shipping-info {
+            flex: 1;
+        }
+        
+        .shipping-name {
+            color: var(--chocolate);
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .shipping-desc {
+            color: var(--brown);
+            font-size: 0.9rem;
+        }
+        
+        .shipping-price {
+            color: var(--gold);
+            font-weight: 700;
+            margin-left: 20px;
+        }
+        
+        /* Checkout Button */
+        .checkout-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, var(--gold), var(--rich-gold));
+            color: var(--cream);
+            border: none;
+            border-radius: 10px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .checkout-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(184, 115, 51, 0.3);
+        }
+        
+        .checkout-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        /* Continue Shopping */
+        .continue-shopping {
+            text-align: center;
+            margin-top: 25px;
+            padding-top: 25px;
+            border-top: 1px solid var(--light-gray);
+        }
+        
+        .continue-shopping a {
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .continue-shopping a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Checkout Modal */
+        .checkout-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 10000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .checkout-modal.show {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            animation: slideUp 0.3s ease;
+        }
+        
+        .modal-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--gold), var(--rich-gold));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+        }
+        
+        .modal-icon i {
+            font-size: 2.5rem;
+            color: var(--cream);
+        }
+        
+        .modal-content h2 {
+            color: var(--chocolate);
+            margin-bottom: 15px;
+            font-size: 2rem;
+        }
+        
+        .modal-content p {
+            color: var(--brown);
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+        
+        .order-details {
+            background: linear-gradient(135deg, rgba(184, 115, 51, 0.05), rgba(214, 162, 94, 0.08));
+            padding: 20px;
+            border-radius: 15px;
+            margin: 25px 0;
+            text-align: left;
+        }
+        
+        .order-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            color: var(--brown);
+        }
+        
+        .order-row.total {
+            font-weight: 700;
+            color: var(--chocolate);
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px solid rgba(184, 115, 51, 0.2);
+        }
+        
+        .modal-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .modal-btn {
+            flex: 1;
+            padding: 12px;
+            border-radius: 8px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+        
+        .modal-btn.primary {
+            background: linear-gradient(135deg, var(--gold), var(--rich-gold));
+            color: var(--cream);
+        }
+        
+        .modal-btn.secondary {
+            background: var(--light-gray);
+            color: var(--chocolate);
+        }
+        
+        .modal-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Animations */
+        @keyframes confetti {
+            0% { transform: translateY(0) rotate(0); opacity: 1; }
+            100% { transform: translateY(500px) rotate(360deg); opacity: 0; }
+        }
+        
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: var(--gold);
+            border-radius: 50%;
+            animation: confetti 1.5s ease-out forwards;
+            z-index: 10001;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .cart-page {
+                padding: 80px 0 40px;
+            }
+            
+            .cart-items {
+                padding: 20px;
+            }
+            
+            .cart-item {
+                padding: 20px 0;
+            }
+            
+            .cart-summary {
+                position: static;
+                margin-top: 30px;
+            }
+            
+            .modal-content {
+                padding: 30px 20px;
+            }
+            
+            .modal-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <img src="images/logo.png" alt="Scentimental Logo" class="logo-img">
+            </a>
+            
+            <div class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <nav>
+                <ul id="mainNav">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="customize.html">Customize</a></li>
+                    <li><a href="blog.html">Journal</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="customer-service.html">Help Center</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-icons">
+                <a href="#" class="user-icon">
+                    <i class="fas fa-user"></i>
+                </a>
+                <a href="cart.html" class="cart-icon active">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Cart Page -->
+    <section class="cart-page">
+        <div class="container">
+            <div class="page-header">
+                <h1>Your Shopping Cart</h1>
+                <p>Review your selected fragrances and proceed to checkout</p>
+            </div>
+            
+            <div class="cart-container">
+                <!-- Cart Items -->
+                <div class="cart-items" id="cartItems">
+                    <!-- Cart items will be loaded here by JavaScript -->
+                </div>
+                
+                <!-- Cart Summary & Shipping -->
+                <div class="cart-summary">
+                    <h3 class="summary-title">Order Summary</h3>
+                    
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span id="subtotalAmount">₱0.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Shipping</span>
+                        <span id="shippingCost">₱0.00</span>
+                    </div>
+                    
+                    <!-- Shipping Options -->
+                    <div class="shipping-options">
+                        <h4 class="shipping-title">
+                            <i class="fas fa-shipping-fast"></i> Shipping Options
+                        </h4>
+                        
+                        <div class="shipping-option selected" data-shipping="free">
+                            <div class="shipping-info">
+                                <div class="shipping-name">Standard Shipping</div>
+                                <div class="shipping-desc">5-7 business days • Free shipping over ₱1,500</div>
+                            </div>
+                            <div class="shipping-price">₱0.00</div>
+                        </div>
+                        
+                        <div class="shipping-option" data-shipping="express">
+                            <div class="shipping-info">
+                                <div class="shipping-name">Express Delivery</div>
+                                <div class="shipping-desc">2-3 business days • Metro Manila only</div>
+                            </div>
+                            <div class="shipping-price">₱150.00</div>
+                        </div>
+                        
+                        <div class="shipping-option" data-shipping="same-day">
+                            <div class="shipping-info">
+                                <div class="shipping-name">Same Day Delivery</div>
+                                <div class="shipping-desc">Order before 12PM • Selected areas</div>
+                            </div>
+                            <div class="shipping-price">₱250.00</div>
+                        </div>
+                    </div>
+                    
+                    <div class="summary-total">
+                        <span>Total</span>
+                        <span class="total-amount" id="totalAmount">₱0.00</span>
+                    </div>
+                    
+                    <button class="checkout-btn" id="checkoutBtn" disabled>
+                        <i class="fas fa-lock"></i> Proceed to Checkout
+                    </button>
+                    
+                    <div class="continue-shopping">
+                        <a href="shop.html">
+                            <i class="fas fa-arrow-left"></i> Continue Shopping
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Checkout Complete Modal -->
+    <div class="checkout-modal" id="checkoutModal">
+        <div class="modal-content">
+            <div class="modal-icon">
+                <i class="fas fa-check"></i>
+            </div>
+            <h2>Order Confirmed!</h2>
+            <p>Thank you for your purchase. Your order has been successfully placed and is being processed.</p>
+            
+            <div class="order-details" id="orderDetails">
+                <!-- Order details will be inserted here -->
+            </div>
+            
+            <p>You will receive an email confirmation shortly with your order details and tracking information.</p>
+            
+            <div class="modal-buttons">
+                <button class="modal-btn primary" id="continueShoppingBtn">
+                    <i class="fas fa-shopping-bag"></i> Continue Shopping
+                </button>
+                <button class="modal-btn secondary" id="viewOrderBtn">
+                    <i class="fas fa-eye"></i> View Order Details
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Newsletter -->
+    <section class="newsletter-section">
+        <div class="container">
+            <div class="newsletter-content">
+                <h2>Stay Scent-sational</h2>
+                <p>Subscribe for exclusive offers, new scent launches, and perfume tips.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Your email address" required>
+                    <button type="submit" class="btn btn-primary">Subscribe Now</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-column">
+                    <h3>Scentimental</h3>
+                    <p class="footer-description">Creating fragrances that capture emotions, memories, and individuality.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="shop.html"><i class="fas fa-chevron-right"></i> Shop All</a></li>
+                        <li><a href="customize.html"><i class="fas fa-chevron-right"></i> Customize</a></li>
+                        <li><a href="blog.html"><i class="fas fa-chevron-right"></i> Journal</a></li>
+                        <li><a href="about.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Help & Support</h3>
+                    <ul>
+                        <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact Us</a></li>
+                        <li><a href="customer-service.html"><i class="fas fa-headset"></i> Customer Service</a></li>
+                        <li><a href="customer-service.html#faq"><i class="fas fa-question-circle"></i> FAQ</a></li>
+                        <li><a href="customer-service.html#shipping"><i class="fas fa-shipping-fast"></i> Shipping Info</a></li>
+                        <li><a href="customer-service.html#returns"><i class="fas fa-exchange-alt"></i> Returns Policy</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Studio Info</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> <a href="mailto:hello@scentimental.com">hello@scentimental.com</a></li>
+                        <li><i class="fas fa-phone"></i> <a href="tel:+63281234567">(02) 8123-4567</a></li>
+                        <li><i class="fas fa-map-marker-alt"></i> Makati City, Philippines</li>
+                        <li><i class="fas fa-clock"></i> Mon-Sat: 9AM-6PM</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2026 Scentimental Perfume. All rights reserved. Crafted with passion in the Philippines.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Cart Page JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set active navigation
+            document.querySelectorAll('#mainNav a').forEach(link => {
+                if (link.getAttribute('href') === 'cart.html') {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+            
+            // Cart data - load from localStorage or use sample data
+            let cart = JSON.parse(localStorage.getItem('scentimentalCart')) || {
+                items: [
+                    { id: 1, name: "Waves We Tamed", price: 359, quantity: 1, size: "50ml", image: "waves-we-tamed.png" },
+                    { id: 2, name: "Velour Streets", price: 259, quantity: 2, size: "30ml", image: "velour-streets.png" },
+                    { id: 3, name: "Costa Noir", price: 259, quantity: 1, size: "Gift Set", image: "costa-noir.png" }
+                ]
+            };
+            
+            let shippingMethod = "free";
+            let shippingCost = 0;
+            
+            // Shipping options
+            const shippingOptions = {
+                "free": { name: "Standard Shipping", price: 0, desc: "5-7 business days • Free shipping over ₱1,500" },
+                "express": { name: "Express Delivery", price: 150, desc: "2-3 business days • Metro Manila only" },
+                "same-day": { name: "Same Day Delivery", price: 250, desc: "Order before 12PM • Selected areas" }
+            };
+            
+            // Initialize cart
+            updateCartDisplay();
+            
+            // Function to calculate subtotal
+            function calculateSubtotal() {
+                return cart.items.reduce((total, item) => total + (item.price * item.quantity), 0);
+            }
+            
+            // Function to calculate shipping
+            function calculateShipping() {
+                const subtotal = calculateSubtotal();
+                const option = shippingOptions[shippingMethod];
+                
+                // Free shipping for orders over ₱1500 with standard shipping
+                if (shippingMethod === "free" && subtotal >= 1500) {
+                    return 0;
+                }
+                
+                return option.price;
+            }
+            
+            // Function to update cart display
+            function updateCartDisplay() {
+                const cartItemsContainer = document.getElementById('cartItems');
+                const subtotal = calculateSubtotal();
+                shippingCost = calculateShipping();
+                const total = subtotal + shippingCost;
+                
+                // Update cart count in header
+                const totalItems = cart.items.reduce((total, item) => total + item.quantity, 0);
+                document.querySelector('.cart-count').textContent = totalItems;
+                
+                // Update button state
+                const checkoutBtn = document.getElementById('checkoutBtn');
+                checkoutBtn.disabled = cart.items.length === 0;
+                
+                // Show empty cart message if no items
+                if (cart.items.length === 0) {
+                    cartItemsContainer.innerHTML = `
+                        <div class="empty-cart">
+                            <i class="fas fa-shopping-bag"></i>
+                            <h3>Your Cart is Empty</h3>
+                            <p>Add some beautiful fragrances to your cart!</p>
+                            <a href="shop.html" class="btn btn-primary">
+                                <i class="fas fa-shopping-bag"></i> Shop Now
+                            </a>
+                        </div>
+                    `;
+                } else {
+                    // Generate cart items HTML
+                    let cartItemsHTML = `
+                        <div class="cart-header">
+                            <h2>Your Items (${totalItems})</h2>
+                            <button class="btn btn-secondary" id="clearCart">
+                                <i class="fas fa-trash"></i> Clear Cart
+                            </button>
+                        </div>
+                    `;
+                    
+                    cart.items.forEach((item, index) => {
+                        cartItemsHTML += `
+                            <div class="cart-item" data-id="${item.id}">
+                                <div class="cart-item-img">
+                                    <img src="images/${item.image || 'perfume-default.png'}" alt="${item.name}">
+                                </div>
+                                <div class="cart-item-info">
+                                    <h3>${item.name}</h3>
+                                    <p>${getProductDescription(item.name)}</p>
+                                    <span class="item-size">${item.size}</span>
+                                </div>
+                                <div class="item-quantity">
+                                    <button class="quantity-btn minus" data-id="${item.id}">-</button>
+                                    <input type="number" class="quantity-input" value="${item.quantity}" min="1" max="10" data-id="${item.id}">
+                                    <button class="quantity-btn plus" data-id="${item.id}">+</button>
+                                </div>
+                                <div class="item-price">
+                                    <div class="price-amount">₱${(item.price * item.quantity).toFixed(2)}</div>
+                                    <button class="remove-btn" data-id="${item.id}">
+                                        <i class="fas fa-times"></i> Remove
+                                    </button>
+                                </div>
+                            </div>
+                        `;
+                    });
+                    
+                    cartItemsContainer.innerHTML = cartItemsHTML;
+                    
+                    // Re-attach event listeners for dynamically generated elements
+                    attachEventListeners();
+                }
+                
+                // Update summary
+                document.getElementById('subtotalAmount').textContent = `₱${subtotal.toFixed(2)}`;
+                document.getElementById('shippingCost').textContent = `₱${shippingCost.toFixed(2)}`;
+                document.getElementById('totalAmount').textContent = `₱${total.toFixed(2)}`;
+                
+                // Save cart to localStorage
+                localStorage.setItem('scentimentalCart', JSON.stringify(cart));
+            }
+            
+            // Function to get product description
+            function getProductDescription(productName) {
+                const descriptions = {
+                    "Waves We Tamed": "Aquatic • Fresh • Soft Musk",
+                    "Crown Legacy": "Fruity • Woody • Musky",
+                    "Velour Streets": "Floral • Powdery • Amber",
+                    "Velvet Bloom": "Fruity • Floral • Sensual",
+                    "Costa Noir": "Woody • Amber • Musky",
+                    "Chasing Wind": "Fresh • Green • Woody"
+                };
+                
+                return descriptions[productName] || "Luxury Perfume";
+            }
+            
+            // Function to attach event listeners
+            function attachEventListeners() {
+                // Quantity minus buttons
+                document.querySelectorAll('.quantity-btn.minus').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const itemId = parseInt(this.getAttribute('data-id'));
+                        const item = cart.items.find(item => item.id === itemId);
+                        
+                        if (item && item.quantity > 1) {
+                            item.quantity--;
+                            updateCartDisplay();
+                        }
+                    });
+                });
+                
+                // Quantity plus buttons
+                document.querySelectorAll('.quantity-btn.plus').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const itemId = parseInt(this.getAttribute('data-id'));
+                        const item = cart.items.find(item => item.id === itemId);
+                        
+                        if (item && item.quantity < 10) {
+                            item.quantity++;
+                            updateCartDisplay();
+                        }
+                    });
+                });
+                
+                // Quantity input changes
+                document.querySelectorAll('.quantity-input').forEach(input => {
+                    input.addEventListener('change', function() {
+                        const itemId = parseInt(this.getAttribute('data-id'));
+                        const item = cart.items.find(item => item.id === itemId);
+                        let quantity = parseInt(this.value);
+                        
+                        if (item && !isNaN(quantity) && quantity >= 1 && quantity <= 10) {
+                            item.quantity = quantity;
+                            updateCartDisplay();
+                        } else {
+                            this.value = item.quantity;
+                        }
+                    });
+                });
+                
+                // Remove item buttons
+                document.querySelectorAll('.remove-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const itemId = parseInt(this.getAttribute('data-id'));
+                        if (confirm('Remove this item from cart?')) {
+                            cart.items = cart.items.filter(item => item.id !== itemId);
+                            updateCartDisplay();
+                        }
+                    });
+                });
+                
+                // Clear cart button
+                const clearCartBtn = document.getElementById('clearCart');
+                if (clearCartBtn) {
+                    clearCartBtn.addEventListener('click', function() {
+                        if (confirm('Clear all items from cart?')) {
+                            cart.items = [];
+                            updateCartDisplay();
+                        }
+                    });
+                }
+            }
+            
+            // Shipping options
+            document.querySelectorAll('.shipping-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    shippingMethod = this.getAttribute('data-shipping');
+                    
+                    // Remove selected class from all options
+                    document.querySelectorAll('.shipping-option').forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    
+                    // Add selected class to clicked option
+                    this.classList.add('selected');
+                    
+                    // Update display
+                    updateCartDisplay();
+                });
+            });
+            
+            // Checkout button
+            document.getElementById('checkoutBtn').addEventListener('click', function() {
+                if (cart.items.length === 0) {
+                    alert('Your cart is empty!');
+                    return;
+                }
+                
+                showCheckoutModal();
+            });
+            
+            // Function to show checkout modal
+            function showCheckoutModal() {
+                const subtotal = calculateSubtotal();
+                const total = subtotal + shippingCost;
+                const shippingInfo = shippingOptions[shippingMethod];
+                
+                // Generate order details HTML
+                let orderDetailsHTML = '';
+                cart.items.forEach(item => {
+                    orderDetailsHTML += `
+                        <div class="order-row">
+                            <span>${item.name} (${item.size}) x${item.quantity}</span>
+                            <span>₱${(item.price * item.quantity).toFixed(2)}</span>
+                        </div>
+                    `;
+                });
+                
+                orderDetailsHTML += `
+                    <div class="order-row">
+                        <span>Subtotal</span>
+                        <span>₱${subtotal.toFixed(2)}</span>
+                    </div>
+                    <div class="order-row">
+                        <span>Shipping (${shippingInfo.name})</span>
+                        <span>₱${shippingCost.toFixed(2)}</span>
+                    </div>
+                    <div class="order-row total">
+                        <span>Total</span>
+                        <span>₱${total.toFixed(2)}</span>
+                    </div>
+                `;
+                
+                // Update modal content
+                document.getElementById('orderDetails').innerHTML = orderDetailsHTML;
+                
+                // Show modal
+                document.getElementById('checkoutModal').classList.add('show');
+                
+                // Create confetti effect
+                createConfetti();
+                
+                // Clear cart after checkout
+                setTimeout(() => {
+                    cart.items = [];
+                    updateCartDisplay();
+                    localStorage.setItem('scentimentalCart', JSON.stringify(cart));
+                }, 1000);
+            }
+            
+            // Function to create confetti effect
+            function createConfetti() {
+                const colors = ['#b87333', '#d6a25e', '#8b4513', '#78350f'];
+                
+                for (let i = 0; i < 50; i++) {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.width = Math.random() * 10 + 5 + 'px';
+                    confetti.style.height = confetti.style.width;
+                    confetti.style.animationDelay = Math.random() * 0.5 + 's';
+                    
+                    document.body.appendChild(confetti);
+                    
+                    // Remove confetti after animation
+                    setTimeout(() => {
+                        confetti.remove();
+                    }, 2000);
+                }
+            }
+            
+            // Modal buttons
+            document.getElementById('continueShoppingBtn').addEventListener('click', function() {
+                document.getElementById('checkoutModal').classList.remove('show');
+                window.location.href = 'shop.html';
+            });
+            
+            document.getElementById('viewOrderBtn').addEventListener('click', function() {
+                alert('Order details have been emailed to you!');
+                document.getElementById('checkoutModal').classList.remove('show');
+                window.location.href = 'index.html';
+            });
+            
+            // Close modal when clicking outside
+            document.getElementById('checkoutModal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.remove('show');
+                }
+            });
+            
+            // Newsletter form
+            const newsletterForm = document.querySelector('.newsletter-form');
+            if (newsletterForm) {
+                newsletterForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const email = this.querySelector('input[type="email"]').value;
+                    if (email) {
+                        alert(`Thank you for subscribing with ${email}!`);
+                        this.reset();
+                    }
+                });
+            }
+            
+            // Initialize event listeners
+            attachEventListeners();
+        });
+    </script>
+</body>
+</html>

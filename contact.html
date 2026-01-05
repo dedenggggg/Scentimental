@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Scentimental | Get in Touch</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Header -->
+<header>
+    <div class="container header-container">
+        <a href="index.html" class="logo">
+            <img src="images/logo.png" alt="Scentimental Logo" class="logo-img">
+        </a>
+        
+        <div class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="fas fa-bars"></i>
+        </div>
+        
+        <nav>
+            <ul id="mainNav">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="customize.html">Customize</a></li>
+                <li><a href="blog.html">Journal</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+                <!-- Add Customer Service link -->
+                <li><a href="customer-service.html">Help Center</a></li>
+            </ul>
+        </nav>
+        
+        <div class="header-icons">
+            <a href="#" class="user-icon">
+                <i class="fas fa-user"></i>
+            </a>
+            <a href="cart.html" class="cart-icon">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="cart-count">3</span>
+            </a>
+        </div>
+    </div>
+</header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Contact Us</h1>
+            <p>We're here to help with any questions about our fragrances</p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section">
+        <div class="container">
+            <div class="contact-container">
+                <!-- Contact Information -->
+                <div class="contact-info">
+                    <h2>Get in Touch</h2>
+                    <p>Have questions about our fragrances, customization service, or collaborations? Reach out to us!</p>
+                    
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="contact-content">
+                                <h3>Email Us</h3>
+                                <p>General Inquiries: <a href="mailto:hello@scentimental.com">hello@scentimental.com</a></p>
+                                <p>Custom Scents: <a href="mailto:custom@scentimental.com">custom@scentimental.com</a></p>
+                                <p>Press & Media: <a href="mailto:press@scentimental.com">press@scentimental.com</a></p>
+                                <p>Wholesale: <a href="mailto:wholesale@scentimental.com">wholesale@scentimental.com</a></p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div class="contact-content">
+                                <h3>Call Us</h3>
+                                <p>Main Office: <a href="tel:+63281234567">(02) 8123-4567</a></p>
+                                <p>Mobile: <a href="tel:+639171234567">+63 917 123 4567</a></p>
+                                <p>Hours: Monday to Saturday, 9AM - 6PM</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="contact-content">
+                                <h3>Visit Our Studio</h3>
+                                <p>Scentimental Fragrance Studio<br>
+                                123 Fragrance Street<br>
+                                Makati City, Metro Manila<br>
+                                Philippines 1200</p>
+                                <a href="customer-service.html#faq" class="btn btn-secondary" style="margin-top: 10px; padding: 8px 15px; font-size: 0.9rem;">
+                                    <i class="fas fa-question-circle"></i> Visit Help Center
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-note">
+                        <p><strong>Note:</strong> For order support, returns, shipping questions, and general customer service, please visit our <a href="customer-service.html">Customer Service Help Center</a>.</p>
+                    </div>
+                </div>
+                
+                <!-- Contact Form -->
+                <div class="contact-form-container">
+                    <h2>Send a Message</h2>
+                    <p>Fill out the form below and we'll respond within 24-48 hours.</p>
+                    
+                    <form id="contactForm" class="contact-form">
+                        <div class="form-row">
+                            <div class="form-group half">
+                                <label for="firstName">First Name *</label>
+                                <input type="text" id="firstName" name="firstName" required>
+                            </div>
+                            <div class="form-group half">
+                                <label for="lastName">Last Name *</label>
+                                <input type="text" id="lastName" name="lastName" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="subject">Inquiry Type *</label>
+                            <select id="subject" name="subject" required>
+                                <option value="">Select inquiry type</option>
+                                <option value="custom">Custom Scent Consultation</option>
+                                <option value="wholesale">Wholesale/Business Inquiry</option>
+                                <option value="collaboration">Collaboration Request</option>
+                                <option value="press">Press & Media Inquiry</option>
+                                <option value="feedback">Product Feedback</option>
+                                <option value="other">Other General Inquiry</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Your Message *</label>
+                            <textarea id="message" name="message" rows="6" required placeholder="Tell us about your scent story, business proposal, or collaboration idea..."></textarea>
+                        </div>
+                        
+                        <div class="form-group checkbox-group">
+                            <input type="checkbox" id="newsletter" name="newsletter">
+                            <label for="newsletter">Subscribe to receive fragrance stories and exclusive offers</label>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary submit-btn">
+                            <i class="fas fa-paper-plane"></i> Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Business Hours -->
+    <section class="hours-section">
+        <div class="container">
+            <div class="hours-container">
+                <div class="hours-content">
+                    <h2>Studio Hours</h2>
+                    <div class="hours-table">
+                        <div class="hours-row">
+                            <span class="day">Monday - Friday</span>
+                            <span class="time">9:00 AM - 6:00 PM</span>
+                        </div>
+                        <div class="hours-row">
+                            <span class="day">Saturday</span>
+                            <span class="time">10:00 AM - 4:00 PM</span>
+                        </div>
+                        <div class="hours-row">
+                            <span class="day">Sunday</span>
+                            <span class="time closed">By Appointment Only</span>
+                        </div>
+                    </div>
+                    <p class="hours-note">For custom scent consultations, appointments are recommended to ensure dedicated time with our perfumers.</p>
+                    
+                    <a href="customer-service.html" class="btn btn-primary" style="margin-top: 20px;">
+                        <i class="fas fa-headset"></i> Go to Customer Service
+                    </a>
+                </div>
+                
+                <div class="location-map">
+                    <div class="map-placeholder">
+                        <i class="fas fa-map-marked-alt" style="font-size: 3rem; color: var(--gold); margin-bottom: 20px;"></i>
+                        <h3>Our Fragrance Studio</h3>
+                        <p>123 Fragrance Street, Makati City</p>
+                        <p>Metro Manila, Philippines 1200</p>
+                        <a href="#" class="btn btn-secondary" style="margin-top: 20px;">
+                            <i class="fas fa-directions"></i> Get Directions
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter-section">
+        <div class="container">
+            <div class="newsletter-content">
+                <h2>Stay Connected</h2>
+                <p>Subscribe to receive updates on new fragrances, exclusive offers, and inspiring scent stories.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Your email address" required>
+                    <button type="submit" class="btn btn-primary">Subscribe Now</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-column">
+                    <h3>Scentimental</h3>
+                    <p class="footer-description">Creating fragrances that capture emotions, memories, and individuality. Each perfume tells a unique story worth remembering.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="shop.html"><i class="fas fa-chevron-right"></i> Shop All</a></li>
+                        <li><a href="customize.html"><i class="fas fa-chevron-right"></i> Customize</a></li>
+                        <li><a href="blog.html"><i class="fas fa-chevron-right"></i> Journal</a></li>
+                        <li><a href="about.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Help & Support</h3>
+                    <ul>
+                        <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact Us</a></li>
+                        <li><a href="customer-service.html"><i class="fas fa-headset"></i> Customer Service</a></li>
+                        <li><a href="customer-service.html#faq"><i class="fas fa-question-circle"></i> FAQ</a></li>
+                        <li><a href="customer-service.html#shipping"><i class="fas fa-shipping-fast"></i> Shipping Info</a></li>
+                        <li><a href="customer-service.html#returns"><i class="fas fa-exchange-alt"></i> Returns Policy</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Studio Info</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> <a href="mailto:hello@scentimental.com">hello@scentimental.com</a></li>
+                        <li><i class="fas fa-phone"></i> <a href="tel:+63281234567">(02) 8123-4567</a></li>
+                        <li><i class="fas fa-map-marker-alt"></i> Makati City, Philippines</li>
+                        <li><i class="fas fa-clock"></i> Mon-Sat: 9AM-6PM</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2026 Scentimental Perfume. All rights reserved. Crafted with passion in the Philippines.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Contact form specific JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            const contactForm = document.getElementById('contactForm');
+            
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // Basic form validation
+                    const firstName = document.getElementById('firstName').value;
+                    const email = document.getElementById('email').value;
+                    const message = document.getElementById('message').value;
+                    
+                    if (!firstName || !email || !message) {
+                        showNotification('Please fill in all required fields.', 'error');
+                        return;
+                    }
+                    
+                    if (!validateEmail(email)) {
+                        showNotification('Please enter a valid email address.', 'error');
+                        return;
+                    }
+                    
+                    // Show success message
+                    showNotification('Thank you for your message! We\'ll get back to you within 24-48 hours.');
+                    
+                    // Reset form
+                    contactForm.reset();
+                });
+            }
+        });
+        
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+        
+        function showNotification(message, type = 'success') {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background: ${type === 'success' ? 'linear-gradient(135deg, var(--gold), var(--rich-gold))' : 'var(--danger)'};
+                color: white;
+                padding: 15px 25px;
+                border-radius: 10px;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+                z-index: 9999;
+                transform: translateX(150%);
+                transition: transform 0.3s ease;
+                max-width: 300px;
+                font-weight: 600;
+            `;
+            
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            // Animate in
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0)';
+            }, 10);
+            
+            // Animate out and remove
+            setTimeout(() => {
+                notification.style.transform = 'translateX(150%)';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

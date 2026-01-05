@@ -1,0 +1,1576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scentimental | Your Profile</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Profile Page Styles */
+        .profile-page {
+            padding: 100px 0 60px;
+            min-height: 80vh;
+        }
+        
+        .profile-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .profile-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .profile-header h1 {
+            font-size: 2.5rem;
+            color: var(--chocolate);
+            margin-bottom: 10px;
+        }
+        
+        .profile-header p {
+            color: var(--brown);
+            font-size: 1.1rem;
+        }
+        
+        .profile-content {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 40px;
+        }
+        
+        @media (max-width: 768px) {
+            .profile-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Sidebar Navigation */
+        .profile-sidebar {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            height: fit-content;
+            position: sticky;
+            top: 120px;
+        }
+        
+        .user-avatar {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .avatar-container {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, var(--gold), var(--rich-gold));
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            border: 4px solid var(--cream);
+            box-shadow: 0 10px 20px rgba(184, 115, 51, 0.2);
+        }
+        
+        .avatar-icon {
+            font-size: 3rem;
+            color: var(--cream);
+        }
+        
+        .avatar-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+        
+        .avatar-change {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            background: var(--white);
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: 2px solid var(--gold);
+            color: var(--gold);
+        }
+        
+        .user-name {
+            font-size: 1.5rem;
+            color: var(--chocolate);
+            margin-bottom: 5px;
+            font-family: 'Cinzel', serif;
+        }
+        
+        .user-email {
+            color: var(--brown);
+            font-size: 0.95rem;
+        }
+        
+        .profile-menu {
+            list-style: none;
+            margin-top: 30px;
+        }
+        
+        .profile-menu li {
+            margin-bottom: 10px;
+        }
+        
+        .profile-menu a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px 20px;
+            color: var(--chocolate);
+            text-decoration: none;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .profile-menu a:hover {
+            background: linear-gradient(135deg, rgba(184, 115, 51, 0.1), rgba(214, 162, 94, 0.15));
+            color: var(--gold);
+            transform: translateX(5px);
+        }
+        
+        .profile-menu a.active {
+            background: linear-gradient(135deg, var(--gold), var(--rich-gold));
+            color: var(--cream);
+            box-shadow: 0 5px 15px rgba(184, 115, 51, 0.2);
+        }
+        
+        /* Profile Content Sections */
+        .profile-section {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            display: none;
+        }
+        
+        .profile-section.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .section-title {
+            color: var(--chocolate);
+            margin-bottom: 30px;
+            font-size: 1.8rem;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--light-gray);
+        }
+        
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .form-label {
+            display: block;
+            color: var(--chocolate);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .form-input, .form-select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid var(--light-gray);
+            border-radius: 8px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem;
+            color: var(--chocolate);
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(184, 115, 51, 0.1);
+        }
+        
+        .form-hint {
+            font-size: 0.9rem;
+            color: var(--brown);
+            margin-top: 5px;
+        }
+        
+        /* Order History */
+        .order-card {
+            background: var(--cream);
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(184, 115, 51, 0.1);
+        }
+        
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .order-id {
+            color: var(--chocolate);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        .order-status {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        .status-delivered {
+            background: rgba(76, 175, 80, 0.15);
+            color: #4CAF50;
+        }
+        
+        .status-processing {
+            background: rgba(33, 150, 243, 0.15);
+            color: #2196F3;
+        }
+        
+        .status-shipped {
+            background: rgba(255, 193, 7, 0.15);
+            color: #FFC107;
+        }
+        
+        .order-details {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .order-details {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .detail-item {
+            text-align: center;
+        }
+        
+        .detail-label {
+            color: var(--brown);
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+        
+        .detail-value {
+            color: var(--chocolate);
+            font-weight: 600;
+        }
+        
+        .order-items {
+            margin-top: 15px;
+        }
+        
+        .order-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 10px;
+            background: var(--white);
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+        
+        .order-item-img {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #f9f5f0, #f0f4f8);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .order-item-img img {
+            width: 80%;
+            height: 80%;
+            object-fit: contain;
+        }
+        
+        .order-item-info {
+            flex: 1;
+        }
+        
+        .order-item-name {
+            color: var(--chocolate);
+            font-weight: 600;
+        }
+        
+        /* Wishlist */
+        .wishlist-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .wishlist-item {
+            background: var(--cream);
+            border-radius: 10px;
+            padding: 20px;
+            border: 1px solid rgba(184, 115, 51, 0.1);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .wishlist-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+        
+        .wishlist-remove {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--white);
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            color: var(--brown);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .wishlist-remove:hover {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .wishlist-img {
+            width: 100%;
+            height: 150px;
+            background: linear-gradient(135deg, #f9f5f0, #f0f4f8);
+            border-radius: 8px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .wishlist-img img {
+            width: 70%;
+            height: 70%;
+            object-fit: contain;
+        }
+        
+        .wishlist-info h4 {
+            color: var(--chocolate);
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+        
+        .wishlist-price {
+            color: var(--gold);
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        
+        /* Auth Pages */
+        .auth-container {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 40px;
+            background: var(--white);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--light-gray);
+        }
+        
+        .auth-tab {
+            flex: 1;
+            padding: 15px;
+            text-align: center;
+            background: none;
+            border: none;
+            color: var(--brown);
+            font-family: 'Cinzel', serif;
+            font-size: 1.1rem;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .auth-tab.active {
+            color: var(--gold);
+        }
+        
+        .auth-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--gold);
+        }
+        
+        .auth-form {
+            display: none;
+        }
+        
+        .auth-form.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .form-actions {
+            margin-top: 30px;
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--gold), var(--rich-gold));
+            color: var(--cream);
+            flex: 1;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(184, 115, 51, 0.3);
+        }
+        
+        .btn-secondary {
+            background: var(--light-gray);
+            color: var(--chocolate);
+            flex: 1;
+        }
+        
+        .btn-secondary:hover {
+            background: var(--gold);
+            color: var(--cream);
+        }
+        
+        .auth-footer {
+            text-align: center;
+            margin-top: 25px;
+            padding-top: 25px;
+            border-top: 1px solid var(--light-gray);
+        }
+        
+        .auth-footer a {
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .auth-footer a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: linear-gradient(135deg, var(--gold), var(--rich-gold));
+            color: var(--cream);
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            z-index: 10000;
+            transform: translateX(150%);
+            transition: transform 0.3s ease;
+            max-width: 300px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .toast.show {
+            transform: translateX(0);
+        }
+        
+        .toast.error {
+            background: #dc3545;
+        }
+        
+        .toast.success {
+            background: #28a745;
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .profile-page {
+                padding: 80px 0 40px;
+            }
+            
+            .profile-sidebar {
+                position: static;
+                margin-bottom: 30px;
+            }
+            
+            .profile-section {
+                padding: 25px;
+            }
+            
+            .auth-container {
+                padding: 25px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .profile-container {
+                padding: 0 15px;
+            }
+            
+            .avatar-container {
+                width: 100px;
+                height: 100px;
+            }
+            
+            .avatar-icon {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <img src="images/logo.png" alt="Scentimental Logo" class="logo-img">
+            </a>
+            
+            <div class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <nav>
+                <ul id="mainNav">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="customize.html">Customize</a></li>
+                    <li><a href="blog.html">Journal</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="customer-service.html">Help Center</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-icons">
+                <a href="profile.html" class="user-icon active">
+                    <i class="fas fa-user"></i>
+                </a>
+                <a href="cart.html" class="cart-icon">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Profile Page -->
+    <section class="profile-page" id="profilePage">
+        <div class="container profile-container">
+            <div class="profile-header">
+                <h1>Your Account</h1>
+                <p>Manage your profile, orders, and preferences</p>
+            </div>
+            
+            <div class="profile-content">
+                <!-- Sidebar Navigation -->
+                <aside class="profile-sidebar" id="profileSidebar">
+                    <!-- User Info will be loaded by JavaScript -->
+                </aside>
+                
+                <!-- Profile Content -->
+                <main class="profile-main">
+                    <!-- Personal Info Section -->
+                    <section class="profile-section active" id="personalInfo">
+                        <h2 class="section-title">Personal Information</h2>
+                        <form id="personalInfoForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label" for="firstName">First Name</label>
+                                    <input type="text" id="firstName" class="form-input" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="lastName">Last Name</label>
+                                    <input type="text" id="lastName" class="form-input" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="email">Email Address</label>
+                                <input type="email" id="email" class="form-input" required>
+                                <p class="form-hint">Your email is used for account login and notifications</p>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="phone">Phone Number</label>
+                                <input type="tel" id="phone" class="form-input">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="birthday">Date of Birth</label>
+                                <input type="date" id="birthday" class="form-input">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Gender</label>
+                                <div style="display: flex; gap: 20px; margin-top: 10px;">
+                                    <label style="display: flex; align-items: center; gap: 8px;">
+                                        <input type="radio" name="gender" value="male">
+                                        Male
+                                    </label>
+                                    <label style="display: flex; align-items: center; gap: 8px;">
+                                        <input type="radio" name="gender" value="female">
+                                        Female
+                                    </label>
+                                    <label style="display: flex; align-items: center; gap: 8px;">
+                                        <input type="radio" name="gender" value="other">
+                                        Other
+                                    </label>
+                                    <label style="display: flex; align-items: center; gap: 8px;">
+                                        <input type="radio" name="gender" value="prefer-not">
+                                        Prefer not to say
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save"></i> Save Changes
+                                </button>
+                                <button type="button" class="btn btn-secondary" id="cancelChanges">
+                                    Cancel
+                                </button>
+                            </div>
+                        </form>
+                    </section>
+                    
+                    <!-- Order History Section -->
+                    <section class="profile-section" id="orderHistory">
+                        <h2 class="section-title">Order History</h2>
+                        <div id="ordersContainer">
+                            <!-- Orders will be loaded by JavaScript -->
+                        </div>
+                    </section>
+                    
+                    <!-- Wishlist Section -->
+                    <section class="profile-section" id="wishlist">
+                        <h2 class="section-title">My Wishlist</h2>
+                        <div id="wishlistContainer">
+                            <!-- Wishlist items will be loaded by JavaScript -->
+                        </div>
+                    </section>
+                    
+                    <!-- Address Book Section -->
+                    <section class="profile-section" id="addressBook">
+                        <h2 class="section-title">Address Book</h2>
+                        <div id="addressesContainer">
+                            <!-- Addresses will be loaded by JavaScript -->
+                        </div>
+                        <button class="btn btn-primary" id="addAddressBtn" style="margin-top: 20px;">
+                            <i class="fas fa-plus"></i> Add New Address
+                        </button>
+                    </section>
+                    
+                    <!-- Settings Section -->
+                    <section class="profile-section" id="settings">
+                        <h2 class="section-title">Account Settings</h2>
+                        <div class="settings-group">
+                            <h3 style="color: var(--chocolate); margin-bottom: 20px;">Change Password</h3>
+                            <form id="changePasswordForm">
+                                <div class="form-group">
+                                    <label class="form-label" for="currentPassword">Current Password</label>
+                                    <input type="password" id="currentPassword" class="form-input" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="newPassword">New Password</label>
+                                    <input type="password" id="newPassword" class="form-input" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="confirmPassword">Confirm New Password</label>
+                                    <input type="password" id="confirmPassword" class="form-input" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-key"></i> Update Password
+                                </button>
+                            </form>
+                        </div>
+                        
+                        <div class="settings-group" style="margin-top: 40px; padding-top: 40px; border-top: 2px solid var(--light-gray);">
+                            <h3 style="color: var(--chocolate); margin-bottom: 20px;">Notifications</h3>
+                            <div style="display: flex; flex-direction: column; gap: 15px;">
+                                <label style="display: flex; align-items: center; gap: 10px;">
+                                    <input type="checkbox" id="emailNotifications" checked>
+                                    Email notifications for new products and offers
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 10px;">
+                                    <input type="checkbox" id="orderUpdates" checked>
+                                    Order updates and shipping notifications
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 10px;">
+                                    <input type="checkbox" id="newsletter" checked>
+                                    Monthly newsletter
+                                </label>
+                            </div>
+                            <button class="btn btn-primary" style="margin-top: 20px;">
+                                <i class="fas fa-bell"></i> Save Preferences
+                            </button>
+                        </div>
+                        
+                        <div class="settings-group" style="margin-top: 40px; padding-top: 40px; border-top: 2px solid var(--light-gray);">
+                            <h3 style="color: var(--chocolate); margin-bottom: 20px;">Account Actions</h3>
+                            <button class="btn btn-secondary" id="logoutBtn" style="margin-right: 15px;">
+                                <i class="fas fa-sign-out-alt"></i> Log Out
+                            </button>
+                            <button class="btn btn-secondary" style="background: #dc3545; color: white;" id="deleteAccountBtn">
+                                <i class="fas fa-trash"></i> Delete Account
+                            </button>
+                        </div>
+                    </section>
+                </main>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login/Signup Page -->
+    <section class="profile-page" id="authPage" style="display: none;">
+        <div class="container">
+            <div class="auth-container">
+                <div class="auth-tabs">
+                    <button class="auth-tab active" data-tab="login">Login</button>
+                    <button class="auth-tab" data-tab="signup">Create Account</button>
+                </div>
+                
+                <!-- Login Form -->
+                <form class="auth-form active" id="loginForm">
+                    <div class="form-group">
+                        <label class="form-label" for="loginEmail">Email Address</label>
+                        <input type="email" id="loginEmail" class="form-input" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" class="form-input" required>
+                    </div>
+                    
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+                        <label style="display: flex; align-items: center; gap: 8px;">
+                            <input type="checkbox" id="rememberMe">
+                            Remember me
+                        </label>
+                        <a href="#" style="color: var(--gold); text-decoration: none;">Forgot password?</a>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        <i class="fas fa-sign-in-alt"></i> Sign In
+                    </button>
+                    
+                    <div class="auth-footer">
+                        <p>Don't have an account? <a href="#" id="switchToSignup">Sign up</a></p>
+                    </div>
+                </form>
+                
+                <!-- Signup Form -->
+                <form class="auth-form" id="signupForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="signupFirstName">First Name</label>
+                            <input type="text" id="signupFirstName" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="signupLastName">Last Name</label>
+                            <input type="text" id="signupLastName" class="form-input" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="signupEmail">Email Address</label>
+                        <input type="email" id="signupEmail" class="form-input" required>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="signupPassword">Password</label>
+                            <input type="password" id="signupPassword" class="form-input" required>
+                            <p class="form-hint">At least 8 characters</p>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="signupConfirmPassword">Confirm Password</label>
+                            <input type="password" id="signupConfirmPassword" class="form-input" required>
+                        </div>
+                    </div>
+                    
+                    <label style="display: flex; align-items: center; gap: 10px; margin-bottom: 25px;">
+                        <input type="checkbox" id="termsAgreement" required>
+                        <span>I agree to create an account</span>
+                    </label>
+                    
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        <i class="fas fa-user-plus"></i> Create Account
+                    </button>
+                    
+                    <div class="auth-footer">
+                        <p>Already have an account? <a href="#" id="switchToLogin">Sign in</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Newsletter -->
+    <section class="newsletter-section">
+        <div class="container">
+            <div class="newsletter-content">
+                <h2>Stay Scent-sational</h2>
+                <p>Subscribe for exclusive offers, new scent launches, and perfume tips.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Your email address" required>
+                    <button type="submit" class="btn btn-primary">Subscribe Now</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-column">
+                    <h3>Scentimental</h3>
+                    <p class="footer-description">Creating fragrances that capture emotions, memories, and individuality.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="shop.html"><i class="fas fa-chevron-right"></i> Shop All</a></li>
+                        <li><a href="customize.html"><i class="fas fa-chevron-right"></i> Customize</a></li>
+                        <li><a href="blog.html"><i class="fas fa-chevron-right"></i> Journal</a></li>
+                        <li><a href="about.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Help & Support</h3>
+                    <ul>
+                        <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact Us</a></li>
+                        <li><a href="customer-service.html"><i class="fas fa-headset"></i> Customer Service</a></li>
+                        <li><a href="customer-service.html#faq"><i class="fas fa-question-circle"></i> FAQ</a></li>
+                        <li><a href="customer-service.html#shipping"><i class="fas fa-shipping-fast"></i> Shipping Info</a></li>
+                        <li><a href="customer-service.html#returns"><i class="fas fa-exchange-alt"></i> Returns Policy</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Studio Info</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> <a href="mailto:hello@scentimental.com">hello@scentimental.com</a></li>
+                        <li><i class="fas fa-phone"></i> <a href="tel:+63281234567">(02) 8123-4567</a></li>
+                        <li><i class="fas fa-map-marker-alt"></i> Makati City, Philippines</li>
+                        <li><i class="fas fa-clock"></i> Mon-Sat: 9AM-6PM</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2026 Scentimental Perfume. All rights reserved. Crafted with passion in the Philippines.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Profile System JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set active navigation
+            document.querySelectorAll('#mainNav a').forEach(link => {
+                if (link.getAttribute('href') === 'profile.html') {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+            
+            // Check if user is logged in
+            const currentUser = JSON.parse(localStorage.getItem('scentimentalUser'));
+            
+            if (!currentUser) {
+                // Show login/signup page
+                document.getElementById('profilePage').style.display = 'none';
+                document.getElementById('authPage').style.display = 'block';
+            } else {
+                // Show profile page
+                document.getElementById('profilePage').style.display = 'block';
+                document.getElementById('authPage').style.display = 'none';
+                loadProfileData(currentUser);
+            }
+            
+            // Sample user data (for demo)
+            const sampleUser = {
+                firstName: "Maria",
+                lastName: "Santos",
+                email: "maria.santos@email.com",
+                phone: "+63 912 345 6789",
+                birthday: "1990-05-15",
+                gender: "female",
+                avatar: null,
+                joinDate: "2023-06-10",
+                addresses: [
+                    {
+                        id: 1,
+                        type: "Home",
+                        street: "123 Ayala Avenue",
+                        city: "Makati City",
+                        postalCode: "1226",
+                        country: "Philippines",
+                        isDefault: true
+                    },
+                    {
+                        id: 2,
+                        type: "Work",
+                        street: "45 Bonifacio High Street",
+                        city: "Taguig City",
+                        postalCode: "1634",
+                        country: "Philippines",
+                        isDefault: false
+                    }
+                ],
+                orders: [
+                    {
+                        id: "ORD-2024-001",
+                        date: "2024-01-15",
+                        total: 1136,
+                        status: "delivered",
+                        items: [
+                            { name: "Waves We Tamed", size: "50ml", price: 359, quantity: 1 },
+                            { name: "Velour Streets", size: "30ml", price: 259, quantity: 2 },
+                            { name: "Costa Noir", size: "Gift Set", price: 259, quantity: 1 }
+                        ]
+                    },
+                    {
+                        id: "ORD-2023-012",
+                        date: "2023-12-05",
+                        total: 450,
+                        status: "shipped",
+                        items: [
+                            { name: "Crown Legacy", size: "30ml", price: 259, quantity: 1 },
+                            { name: "Velvet Bloom", size: "10ml", price: 99, quantity: 1 }
+                        ]
+                    }
+                ],
+                wishlist: [
+                    { id: 1, name: "Chasing Wind", price: 359, image: "chasing-wind.png" },
+                    { id: 2, name: "Crown Legacy", price: 259, image: "crown-legacy.png" },
+                    { id: 3, name: "Custom Scent", price: 2500, image: null }
+                ],
+                notifications: {
+                    email: true,
+                    orders: true,
+                    newsletter: true
+                }
+            };
+            
+            // Initialize sample data if no user exists
+            if (!localStorage.getItem('scentimentalUser')) {
+                localStorage.setItem('scentimentalUser', JSON.stringify(sampleUser));
+            }
+            
+            // Profile navigation
+            const profileMenuLinks = [
+                { id: 'personalInfo', icon: 'user', text: 'Personal Info' },
+                { id: 'orderHistory', icon: 'shopping-bag', text: 'Order History' },
+                { id: 'wishlist', icon: 'heart', text: 'Wishlist' },
+                { id: 'addressBook', icon: 'map-marker-alt', text: 'Address Book' },
+                { id: 'settings', icon: 'cog', text: 'Settings' }
+            ];
+            
+            // Load profile sidebar
+            function loadProfileSidebar(user) {
+                const sidebar = document.getElementById('profileSidebar');
+                const initials = user.firstName.charAt(0) + user.lastName.charAt(0);
+                
+                sidebar.innerHTML = `
+                    <div class="user-avatar">
+                        <div class="avatar-container">
+                            <div class="avatar-icon">${initials}</div>
+                            <img src="" alt="" class="avatar-img" id="avatarImage">
+                            <div class="avatar-change" id="changeAvatarBtn">
+                                <i class="fas fa-camera"></i>
+                            </div>
+                        </div>
+                        <h3 class="user-name">${user.firstName} ${user.lastName}</h3>
+                        <p class="user-email">${user.email}</p>
+                    </div>
+                    
+                    <ul class="profile-menu">
+                        ${profileMenuLinks.map(link => `
+                            <li>
+                                <a href="#" class="profile-link ${link.id === 'personalInfo' ? 'active' : ''}" data-section="${link.id}">
+                                    <i class="fas fa-${link.icon}"></i>
+                                    ${link.text}
+                                </a>
+                            </li>
+                        `).join('')}
+                    </ul>
+                `;
+                
+                // Add event listeners to menu links
+                document.querySelectorAll('.profile-link').forEach(link => {
+                    link.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        const sectionId = this.getAttribute('data-section');
+                        
+                        // Update active link
+                        document.querySelectorAll('.profile-link').forEach(l => l.classList.remove('active'));
+                        this.classList.add('active');
+                        
+                        // Show selected section
+                        document.querySelectorAll('.profile-section').forEach(section => {
+                            section.classList.remove('active');
+                        });
+                        document.getElementById(sectionId).classList.add('active');
+                    });
+                });
+                
+                // Avatar change button
+                document.getElementById('changeAvatarBtn').addEventListener('click', function() {
+                    const fileInput = document.createElement('input');
+                    fileInput.type = 'file';
+                    fileInput.accept = 'image/*';
+                    
+                    fileInput.addEventListener('change', function(e) {
+                        const file = e.target.files[0];
+                        if (file) {
+                            const reader = new FileReader();
+                            reader.onload = function(e) {
+                                const avatarImg = document.getElementById('avatarImage');
+                                const avatarIcon = document.querySelector('.avatar-icon');
+                                
+                                avatarImg.src = e.target.result;
+                                avatarImg.style.display = 'block';
+                                avatarIcon.style.display = 'none';
+                                
+                                // Save to localStorage
+                                user.avatar = e.target.result;
+                                localStorage.setItem('scentimentalUser', JSON.stringify(user));
+                                
+                                showToast('Profile picture updated!', 'success');
+                            };
+                            reader.readAsDataURL(file);
+                        }
+                    });
+                    
+                    fileInput.click();
+                });
+                
+                // Load avatar if exists
+                if (user.avatar) {
+                    const avatarImg = document.getElementById('avatarImage');
+                    const avatarIcon = document.querySelector('.avatar-icon');
+                    
+                    avatarImg.src = user.avatar;
+                    avatarImg.style.display = 'block';
+                    avatarIcon.style.display = 'none';
+                }
+            }
+            
+            // Load profile data
+            function loadProfileData(user) {
+                // Load sidebar
+                loadProfileSidebar(user);
+                
+                // Load personal info form
+                document.getElementById('firstName').value = user.firstName || '';
+                document.getElementById('lastName').value = user.lastName || '';
+                document.getElementById('email').value = user.email || '';
+                document.getElementById('phone').value = user.phone || '';
+                document.getElementById('birthday').value = user.birthday || '';
+                
+                // Set gender radio button
+                if (user.gender) {
+                    document.querySelector(`input[name="gender"][value="${user.gender}"]`).checked = true;
+                }
+                
+                // Load addresses
+                loadAddresses(user.addresses || []);
+                
+                // Load orders
+                loadOrders(user.orders || []);
+                
+                // Load wishlist
+                loadWishlist(user.wishlist || []);
+                
+                // Load settings
+                document.getElementById('emailNotifications').checked = user.notifications?.email || true;
+                document.getElementById('orderUpdates').checked = user.notifications?.orders || true;
+                document.getElementById('newsletter').checked = user.notifications?.newsletter || true;
+            }
+            
+            // Load addresses
+            function loadAddresses(addresses) {
+                const container = document.getElementById('addressesContainer');
+                
+                if (addresses.length === 0) {
+                    container.innerHTML = '<p style="color: var(--brown);">No addresses saved yet.</p>';
+                    return;
+                }
+                
+                container.innerHTML = addresses.map(address => `
+                    <div class="order-card">
+                        <div class="order-header">
+                            <div class="order-id">${address.type} Address ${address.isDefault ? '<span style="color: var(--gold); font-size: 0.9rem;">(Default)</span>' : ''}</div>
+                            <div>
+                                <button class="btn btn-secondary" style="padding: 5px 15px; font-size: 0.9rem; margin-right: 10px;" onclick="editAddress(${address.id})">Edit</button>
+                                <button class="btn btn-secondary" style="padding: 5px 15px; font-size: 0.9rem; background: #dc3545; color: white;" onclick="deleteAddress(${address.id})">Delete</button>
+                            </div>
+                        </div>
+                        <div class="order-details">
+                            <div class="detail-item">
+                                <div class="detail-label">Street</div>
+                                <div class="detail-value">${address.street}</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">City</div>
+                                <div class="detail-value">${address.city}</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Postal Code</div>
+                                <div class="detail-value">${address.postalCode}</div>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            
+            // Load orders
+            function loadOrders(orders) {
+                const container = document.getElementById('ordersContainer');
+                
+                if (orders.length === 0) {
+                    container.innerHTML = '<p style="color: var(--brown);">No orders yet. <a href="shop.html" style="color: var(--gold);">Start shopping!</a></p>';
+                    return;
+                }
+                
+                container.innerHTML = orders.map(order => `
+                    <div class="order-card">
+                        <div class="order-header">
+                            <div class="order-id">Order #${order.id}</div>
+                            <div class="order-status ${order.status === 'delivered' ? 'status-delivered' : order.status === 'processing' ? 'status-processing' : 'status-shipped'}">
+                                ${order.status.charAt(0).toUpperCase() + order.status.slice(1)}
+                            </div>
+                        </div>
+                        <div class="order-details">
+                            <div class="detail-item">
+                                <div class="detail-label">Order Date</div>
+                                <div class="detail-value">${formatDate(order.date)}</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Total Amount</div>
+                                <div class="detail-value">₱${order.total.toFixed(2)}</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Items</div>
+                                <div class="detail-value">${order.items.length} item(s)</div>
+                            </div>
+                        </div>
+                        <div class="order-items">
+                            ${order.items.map(item => `
+                                <div class="order-item">
+                                    <div class="order-item-img">
+                                        <i class="fas fa-wine-bottle" style="color: var(--gold);"></i>
+                                    </div>
+                                    <div class="order-item-info">
+                                        <div class="order-item-name">${item.name} (${item.size})</div>
+                                        <div>${item.quantity} × ₱${item.price}</div>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `).join('');
+            }
+            
+            // Load wishlist
+            function loadWishlist(wishlist) {
+                const container = document.getElementById('wishlistContainer');
+                
+                if (wishlist.length === 0) {
+                    container.innerHTML = '<p style="color: var(--brown);">Your wishlist is empty. <a href="shop.html" style="color: var(--gold);">Browse our collection!</a></p>';
+                    return;
+                }
+                
+                container.innerHTML = `
+                    <div class="wishlist-grid">
+                        ${wishlist.map(item => `
+                            <div class="wishlist-item">
+                                <button class="wishlist-remove" onclick="removeFromWishlist(${item.id})">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                                <div class="wishlist-img">
+                                    ${item.image ? 
+                                        `<img src="images/${item.image}" alt="${item.name}">` : 
+                                        `<i class="fas fa-flask" style="font-size: 3rem; color: var(--gold);"></i>`
+                                    }
+                                </div>
+                                <div class="wishlist-info">
+                                    <h4>${item.name}</h4>
+                                    <div class="wishlist-price">₱${item.price.toFixed(2)}</div>
+                                    <button class="btn btn-primary" style="width: 100%; padding: 8px;" onclick="addToCartFromWishlist(${item.id})">
+                                        <i class="fas fa-shopping-bag"></i> Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+            
+            // Format date
+            function formatDate(dateString) {
+                const options = { year: 'numeric', month: 'long', day: 'numeric' };
+                return new Date(dateString).toLocaleDateString('en-US', options);
+            }
+            
+            // Personal info form submission
+            document.getElementById('personalInfoForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const user = JSON.parse(localStorage.getItem('scentimentalUser'));
+                
+                user.firstName = document.getElementById('firstName').value;
+                user.lastName = document.getElementById('lastName').value;
+                user.email = document.getElementById('email').value;
+                user.phone = document.getElementById('phone').value;
+                user.birthday = document.getElementById('birthday').value;
+                user.gender = document.querySelector('input[name="gender"]:checked')?.value;
+                
+                localStorage.setItem('scentimentalUser', JSON.stringify(user));
+                loadProfileSidebar(user);
+                
+                showToast('Profile updated successfully!', 'success');
+            });
+            
+            // Cancel changes button
+            document.getElementById('cancelChanges').addEventListener('click', function() {
+                const user = JSON.parse(localStorage.getItem('scentimentalUser'));
+                loadProfileData(user);
+            });
+            
+            // Change password form
+            document.getElementById('changePasswordForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const currentPassword = document.getElementById('currentPassword').value;
+                const newPassword = document.getElementById('newPassword').value;
+                const confirmPassword = document.getElementById('confirmPassword').value;
+                
+                if (newPassword !== confirmPassword) {
+                    showToast('Passwords do not match!', 'error');
+                    return;
+                }
+                
+                if (newPassword.length < 8) {
+                    showToast('Password must be at least 8 characters', 'error');
+                    return;
+                }
+                
+                // In a real app, you would verify current password with backend
+                showToast('Password updated successfully!', 'success');
+                this.reset();
+            });
+            
+            // Logout button
+            document.getElementById('logoutBtn').addEventListener('click', function() {
+                if (confirm('Are you sure you want to log out?')) {
+                    localStorage.removeItem('scentimentalUser');
+                    window.location.href = 'profile.html';
+                }
+            });
+            
+            // Delete account button
+            document.getElementById('deleteAccountBtn').addEventListener('click', function() {
+                if (confirm('Are you sure you want to delete your account? This action cannot be undone.')) {
+                    localStorage.removeItem('scentimentalUser');
+                    showToast('Account deleted successfully', 'success');
+                    setTimeout(() => {
+                        window.location.href = 'profile.html';
+                    }, 1500);
+                }
+            });
+            
+            // Add address button
+            document.getElementById('addAddressBtn').addEventListener('click', function() {
+                const newAddress = {
+                    id: Date.now(),
+                    type: prompt('Address type (Home/Work/Other):', 'Home'),
+                    street: prompt('Street Address:', ''),
+                    city: prompt('City:', ''),
+                    postalCode: prompt('Postal Code:', ''),
+                    country: 'Philippines',
+                    isDefault: false
+                };
+                
+                if (newAddress.street && newAddress.city) {
+                    const user = JSON.parse(localStorage.getItem('scentimentalUser'));
+                    user.addresses = user.addresses || [];
+                    user.addresses.push(newAddress);
+                    localStorage.setItem('scentimentalUser', JSON.stringify(user));
+                    loadAddresses(user.addresses);
+                    showToast('Address added successfully!', 'success');
+                }
+            });
+            
+            // Auth tabs
+            document.querySelectorAll('.auth-tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabId = this.getAttribute('data-tab');
+                    
+                    // Update active tab
+                    document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Show active form
+                    document.querySelectorAll('.auth-form').forEach(form => form.classList.remove('active'));
+                    document.getElementById(`${tabId}Form`).classList.add('active');
+                });
+            });
+            
+            // Switch between login/signup
+            document.getElementById('switchToSignup').addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector('.auth-tab[data-tab="signup"]').click();
+            });
+            
+            document.getElementById('switchToLogin').addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector('.auth-tab[data-tab="login"]').click();
+            });
+            
+            // Login form
+            document.getElementById('loginForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const email = document.getElementById('loginEmail').value;
+                const password = document.getElementById('loginPassword').value;
+                
+                // For demo purposes, accept any email/password
+                if (email && password) {
+                    // Create or load user
+                    let user = JSON.parse(localStorage.getItem('scentimentalUser'));
+                    
+                    if (!user) {
+                        user = {
+                            firstName: email.split('@')[0],
+                            lastName: 'User',
+                            email: email,
+                            joinDate: new Date().toISOString().split('T')[0],
+                            addresses: [],
+                            orders: [],
+                            wishlist: [],
+                            notifications: {
+                                email: true,
+                                orders: true,
+                                newsletter: true
+                            }
+                        };
+                        localStorage.setItem('scentimentalUser', JSON.stringify(user));
+                    }
+                    
+                    showToast('Login successful!', 'success');
+                    setTimeout(() => {
+                        window.location.href = 'profile.html';
+                    }, 1500);
+                } else {
+                    showToast('Please fill in all fields', 'error');
+                }
+            });
+            
+            // Signup form
+            document.getElementById('signupForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const firstName = document.getElementById('signupFirstName').value;
+                const lastName = document.getElementById('signupLastName').value;
+                const email = document.getElementById('signupEmail').value;
+                const password = document.getElementById('signupPassword').value;
+                const confirmPassword = document.getElementById('signupConfirmPassword').value;
+                
+                if (password !== confirmPassword) {
+                    showToast('Passwords do not match!', 'error');
+                    return;
+                }
+                
+                if (password.length < 8) {
+                    showToast('Password must be at least 8 characters', 'error');
+                    return;
+                }
+                
+                // Create new user
+                const newUser = {
+                    firstName: firstName,
+                    lastName: lastName,
+                    email: email,
+                    joinDate: new Date().toISOString().split('T')[0],
+                    addresses: [],
+                    orders: [],
+                    wishlist: [],
+                    notifications: {
+                        email: true,
+                        orders: true,
+                        newsletter: true
+                    }
+                };
+                
+                localStorage.setItem('scentimentalUser', JSON.stringify(newUser));
+                
+                showToast('Account created successfully!', 'success');
+                setTimeout(() => {
+                    window.location.href = 'profile.html';
+                }, 1500);
+            });
+            
+            // Toast notification function
+            function showToast(message, type = 'info') {
+                const toast = document.getElementById('toast');
+                toast.textContent = message;
+                toast.className = `toast ${type}`;
+                toast.classList.add('show');
+                
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 3000);
+            }
+            
+            // Newsletter form
+            const newsletterForm = document.querySelector('.newsletter-form');
+            if (newsletterForm) {
+                newsletterForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const email = this.querySelector('input[type="email"]').value;
+                    if (email) {
+                        showToast(`Thank you for subscribing with ${email}!`, 'success');
+                        this.reset();
+                    }
+                });
+            }
+            
+            // Global functions for wishlist
+            window.removeFromWishlist = function(itemId) {
+                const user = JSON.parse(localStorage.getItem('scentimentalUser'));
+                user.wishlist = user.wishlist.filter(item => item.id !== itemId);
+                localStorage.setItem('scentimentalUser', JSON.stringify(user));
+                loadWishlist(user.wishlist);
+                showToast('Removed from wishlist', 'success');
+            };
+            
+            window.addToCartFromWishlist = function(itemId) {
+                const user = JSON.parse(localStorage.getItem('scentimentalUser'));
+                const item = user.wishlist.find(item => item.id === itemId);
+                
+                if (item) {
+                    // Add to cart logic here
+                    showToast(`${item.name} added to cart!`, 'success');
+                }
+            };
+            
+            window.editAddress = function(addressId) {
+                const user = JSON.parse(localStorage.getItem('scentimentalUser'));
+                const address = user.addresses.find(a => a.id === addressId);
+                
+                if (address) {
+                    address.type = prompt('Address type:', address.type) || address.type;
+                    address.street = prompt('Street:', address.street) || address.street;
+                    address.city = prompt('City:', address.city) || address.city;
+                    address.postalCode = prompt('Postal Code:', address.postalCode) || address.postalCode;
+                    
+                    localStorage.setItem('scentimentalUser', JSON.stringify(user));
+                    loadAddresses(user.addresses);
+                    showToast('Address updated!', 'success');
+                }
+            };
+            
+            window.deleteAddress = function(addressId) {
+                if (confirm('Delete this address?')) {
+                    const user = JSON.parse(localStorage.getItem('scentimentalUser'));
+                    user.addresses = user.addresses.filter(a => a.id !== addressId);
+                    localStorage.setItem('scentimentalUser', JSON.stringify(user));
+                    loadAddresses(user.addresses);
+                    showToast('Address deleted', 'success');
+                }
+            };
+        });
+    </script>
+</body>
+</html>

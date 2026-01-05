@@ -1,0 +1,2522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scentimental Journal | Perfume Stories & Tips</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Blog Section Styles */
+        .blog-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, rgba(255, 250, 240, 0.5) 0%, rgba(245, 240, 235, 0.3) 100%);
+        }
+        
+        .blog-container {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 40px;
+        }
+        
+        @media (max-width: 992px) {
+            .blog-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Featured Post */
+        .featured-post {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(139, 69, 19, 0.1);
+            margin-bottom: 60px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+        
+        @media (max-width: 768px) {
+            .featured-post {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .featured-post-image {
+            height: 400px;
+            background: linear-gradient(135deg, #f9f5f0, #f0e6d6);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .featured-post-image .post-category {
+            position: absolute;
+            top: 25px;
+            left: 25px;
+            background: linear-gradient(135deg, var(--gold), var(--rich-gold));
+            color: var(--cream);
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .featured-post-content {
+            padding: 50px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .featured-post-content .post-date {
+            color: var(--gold);
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+        
+        .featured-post-content h2 {
+            color: var(--chocolate);
+            font-family: 'Cinzel', serif;
+            font-size: 2.2rem;
+            margin-bottom: 25px;
+            line-height: 1.3;
+        }
+        
+        .featured-post-content p {
+            color: var(--brown);
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+        
+        .read-more-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            font-family: 'Cormorant Garamond', serif;
+        }
+        
+        .read-more-btn:hover {
+            color: var(--chocolate);
+            gap: 15px;
+        }
+        
+        /* Blog Posts Grid */
+        .blog-posts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        @media (max-width: 768px) {
+            .blog-posts-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .blog-post-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+        
+        .blog-post-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+        }
+        
+        .post-image {
+            height: 220px;
+            background: linear-gradient(135deg, #f0f5e6, #e6f0d6);
+            position: relative;
+        }
+        
+        .post-image .post-category {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--white);
+            color: var(--chocolate);
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .post-content {
+            padding: 25px;
+        }
+        
+        .post-date {
+            color: var(--gold);
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: block;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+        }
+        
+        .post-content h3 {
+            color: var(--chocolate);
+            font-family: 'Cinzel', serif;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+        
+        .post-content p {
+            color: var(--brown);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .post-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 15px;
+            border-top: 1px solid rgba(139, 69, 19, 0.1);
+        }
+        
+        .read-time {
+            color: var(--brown);
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        .read-more {
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+        
+        .read-more:hover {
+            color: var(--chocolate);
+        }
+        
+        
+        .page-link {
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--white);
+            color: var(--chocolate);
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+        
+        .page-link:hover,
+        .page-link.active {
+            background: linear-gradient(135deg, var(--gold), var(--rich-gold));
+            color: var(--cream);
+            border-color: var(--gold);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(184, 115, 51, 0.2);
+        }
+        
+        .page-dots {
+            display: flex;
+            align-items: center;
+            color: var(--brown);
+            padding: 0 10px;
+        }
+        
+        /* Blog Sidebar */
+        .blog-sidebar {
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+        }
+        
+        .sidebar-widget {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+        
+        .sidebar-widget h3 {
+            color: var(--chocolate);
+            font-family: 'Cinzel', serif;
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(184, 115, 51, 0.1);
+        }
+        
+        /* Search Box */
+        .search-box {
+            position: relative;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 15px 50px 15px 20px;
+            border: 2px solid rgba(139, 69, 19, 0.1);
+            border-radius: 10px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem;
+            color: var(--chocolate);
+            transition: all 0.3s ease;
+            background: rgba(245, 240, 235, 0.5);
+        }
+        
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--gold);
+            background: var(--white);
+        }
+        
+        .search-box button {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: transparent;
+            border: none;
+            color: var(--gold);
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+        
+        /* Category List */
+        .category-list {
+            list-style: none;
+        }
+        
+        .category-list li {
+            margin-bottom: 12px;
+        }
+        
+        .category-list a {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--brown);
+            text-decoration: none;
+            padding: 12px 15px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .category-list a:hover,
+        .category-list a.active {
+            background: linear-gradient(135deg, rgba(184, 115, 51, 0.1), rgba(214, 162, 94, 0.15));
+            color: var(--chocolate);
+            padding-left: 20px;
+        }
+        
+        .category-list a span {
+            background: var(--light-gray);
+            color: var(--chocolate);
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        .category-list a.active span,
+        .category-list a:hover span {
+            background: var(--gold);
+            color: var(--cream);
+        }
+        
+        /* Popular Posts */
+        .popular-posts {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .popular-post {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(139, 69, 19, 0.1);
+        }
+        
+        .popular-post:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+        
+        .popular-post-image {
+            width: 70px;
+            height: 70px;
+            min-width: 70px;
+            background: linear-gradient(135deg, #f0e6d6, #e6d6c5);
+            border-radius: 10px;
+        }
+        
+        .popular-post-content h4 {
+            color: var(--chocolate);
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+        
+        .popular-post-content .post-date {
+            color: var(--brown);
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        /* Newsletter Widget */
+        .newsletter-widget {
+            background: linear-gradient(135deg, var(--gold), var(--rich-gold));
+            color: var(--cream);
+        }
+        
+        .newsletter-widget h3 {
+            color: var(--cream);
+            border-bottom-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .newsletter-widget p {
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+        
+        .sidebar-newsletter-form input {
+            width: 100%;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem;
+            color: var(--chocolate);
+            background: rgba(255, 255, 255, 0.95);
+        }
+        
+        .sidebar-newsletter-form input:focus {
+            outline: none;
+            background: var(--white);
+        }
+        
+        .sidebar-newsletter-form .btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--chocolate);
+            color: var(--cream);
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .sidebar-newsletter-form .btn:hover {
+            background: var(--cream);
+            color: var(--chocolate);
+            transform: translateY(-2px);
+        }
+        
+        /* Tag Cloud */
+        .tag-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .tag-cloud a {
+            padding: 8px 16px;
+            background: rgba(184, 115, 51, 0.1);
+            color: var(--chocolate);
+            text-decoration: none;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .tag-cloud a:hover {
+            background: linear-gradient(135deg, var(--gold), var(--rich-gold));
+            color: var(--cream);
+            transform: translateY(-2px);
+        }
+        
+        /* Newsletter Section */
+        .newsletter-section {
+            background: linear-gradient(135deg, rgba(139, 69, 19, 0.1), rgba(120, 53, 15, 0.05));
+            padding: 80px 0;
+            margin-top: 60px;
+        }
+        
+        .newsletter-content {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .newsletter-content h2 {
+            color: var(--chocolate);
+            font-family: 'Cinzel', serif;
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+        
+        .newsletter-content p {
+            color: var(--brown);
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            gap: 15px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        @media (max-width: 576px) {
+            .newsletter-form {
+                flex-direction: column;
+            }
+        }
+        
+        .newsletter-form input {
+            flex: 1;
+            padding: 18px 25px;
+            border: 2px solid rgba(139, 69, 19, 0.1);
+            border-radius: 10px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem;
+            color: var(--chocolate);
+            background: var(--white);
+        }
+        
+        .newsletter-form input:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+        
+        .newsletter-form .btn {
+            padding: 18px 35px;
+            background: linear-gradient(135deg, var(--gold), var(--rich-gold));
+            color: var(--cream);
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+        }
+        
+        .newsletter-form .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(184, 115, 51, 0.3);
+        }
+        
+        /* Animation for blog cards */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .blog-post-card {
+            animation: fadeInUp 0.6s ease forwards;
+            animation-delay: calc(var(--order) * 0.1s);
+            opacity: 0;
+        }
+        
+        /* Reading progress indicator */
+        .reading-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gold), var(--rich-gold));
+            z-index: 9999;
+            transition: width 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- Reading Progress Indicator -->
+    <div class="reading-progress" id="readingProgress"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <img src="images/logo.png" alt="Scentimental Logo" class="logo-img">
+            </a>
+            
+            <div class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <nav>
+                <ul id="mainNav">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="customize.html">Customize</a></li>
+                    <li><a href="blog.html" class="active">Journal</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="customer-service.html">Help Center</a></li> <!-- ADDED THIS LINE -->
+                </ul>
+            </nav>
+            
+            <div class="header-icons">
+                <a href="#" class="user-icon">
+                    <i class="fas fa-user"></i>
+                </a>
+                <a href="cart.html" class="cart-icon">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count">3</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>The Scentimental Journal</h1>
+            <p>Stories, tips, and insights from the world of emotional perfumery</p>
+        </div>
+    </section>
+
+    <!-- Blog Content -->
+    <section class="blog-section">
+        <div class="container">
+            <div class="blog-container">
+                <!-- Main Blog Content -->
+                <div class="blog-main">
+                    <!-- Featured Post -->
+                    <article class="featured-post">
+                        <div class="featured-post-image">
+                            <div class="post-category">Featured</div>
+                            <i class="fas fa-brain" style="font-size: 5rem; color: rgba(139, 69, 19, 0.2);"></i>
+                        </div>
+                        <div class="featured-post-content">
+                            <span class="post-date">September 01, 2024</span>
+                            <h2>The Psychology of Scent: How Fragrances Shape Our Memories</h2>
+                            <p>Discover the fascinating connection between scent, memory, and emotion. Learn how specific fragrances can trigger powerful memories and why certain scents make us feel nostalgic, joyful, or calm.</p>
+                            <a href="https://www.odeurvalley.com/blogs/news/the-psychology-of-scent-how-fragrances-shape-our-emotions-and-memories" target="_blank" class="read-more-btn">Read Full Story <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </article>
+
+                    <!-- Blog Posts Grid -->
+                    <div class="blog-posts-grid">
+                        <!-- Post 1 -->
+                        <article class="blog-post-card" style="--order: 1;">
+                            <div class="post-image">
+                                <div class="post-category">Scent Stories</div>
+                                <i class="fas fa-book-open" style="position: absolute; bottom: 20px; right: 20px; font-size: 2.5rem; color: rgba(139, 69, 19, 0.2);"></i>
+                            </div>
+                            <div class="post-content">
+                                <span class="post-date">October 10, 2025</span>
+                                <h3>Creating "Memory Lane": The Story Behind Our Bestseller</h3>
+                                <p>Learn how our master perfumers translated childhood memories of summer gardens into our most beloved fragrance.</p>
+                                <div class="post-meta">
+                                    <span class="read-time">5 min read</span>
+                                    <a href="https://www.perfumerflavorist.com/fragrance/trends/consumer/article/23010033/how-the-perfume-industry-is-using-scents-to-trigger-memories" target="_blank" class="read-more">Read More</a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Post 2 -->
+                        <article class="blog-post-card" style="--order: 2;">
+                            <div class="post-image" style="background: linear-gradient(135deg, #f0f5e6, #e6f0d6);">
+                                <div class="post-category">Tips & Guides</div>
+                                <i class="fas fa-gem" style="position: absolute; bottom: 20px; right: 20px; font-size: 2.5rem; color: rgba(139, 69, 19, 0.2);"></i>
+                            </div>
+                            <div class="post-content">
+                                <span class="post-date">October 5, 2025</span>
+                                <h3>How to Layer Scents Like a Perfume Expert</h3>
+                                <p>Master the art of fragrance layering to create your own unique scent combinations that evolve throughout the day.</p>
+                                <div class="post-meta">
+                                    <span class="read-time">4 min read</span>
+                                    <a href="https://www.gq.com/story/how-to-layer-fragrance" target="_blank" class="read-more">Read More</a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Post 3 -->
+                        <article class="blog-post-card" style="--order: 3;">
+                            <div class="post-image" style="background: linear-gradient(135deg, #f9f0f5, #f5e6ef);">
+                                <div class="post-category">Behind the Scenes</div>
+                                <i class="fas fa-flask" style="position: absolute; bottom: 20px; right: 20px; font-size: 2.5rem; color: rgba(139, 69, 19, 0.2);"></i>
+                            </div>
+                            <div class="post-content">
+                                <span class="post-date">September 28, 2025</span>
+                                <h3>The Art of Custom Perfume Creation: A Day with Our Master Perfumer</h3>
+                                <p>Go behind the scenes and discover what goes into creating a completely custom fragrance from concept to bottle.</p>
+                                <div class="post-meta">
+                                    <span class="read-time">7 min read</span>
+                                    <a href="https://www.harpersbazaar.com/uk/beauty/fragrance/a29679141/how-to-make-perfume/" target="_blank" class="read-more">Read More</a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Post 4 -->
+                        <article class="blog-post-card" style="--order: 4;">
+                            <div class="post-image" style="background: linear-gradient(135deg, #f5f0e6, #f0e6d6);">
+                                <div class="post-category">Seasonal Scents</div>
+                                <i class="fas fa-leaf" style="position: absolute; bottom: 20px; right: 20px; font-size: 2.5rem; color: rgba(139, 69, 19, 0.2);"></i>
+                            </div>
+                            <div class="post-content">
+                                <span class="post-date">September 20, 2025</span>
+                                <h3>Autumn Fragrances: Capturing the Essence of Fall</h3>
+                                <p>Explore the perfect scents for autumn, from cozy amber notes to crisp apple accords that capture the season's magic.</p>
+                                <div class="post-meta">
+                                    <span class="read-time">6 min read</span>
+                                    <a href="https://www.vogue.com/article/best-fall-fragrances" target="_blank" class="read-more">Read More</a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Post 5 -->
+                        <article class="blog-post-card" style="--order: 5;">
+                            <div class="post-image" style="background: linear-gradient(135deg, #e6f5f0, #d6f0e6);">
+                                <div class="post-category">Ingredient Spotlight</div>
+                                <i class="fas fa-tree" style="position: absolute; bottom: 20px; right: 20px; font-size: 2.5rem; color: rgba(139, 69, 19, 0.2);"></i>
+                            </div>
+                            <div class="post-content">
+                                <span class="post-date">September 15, 2025</span>
+                                <h3>Sandalwood: The Soul of Luxury Perfumery</h3>
+                                <p>Discover why sandalwood has been prized for centuries and how we source the finest quality for our fragrances.</p>
+                                <div class="post-meta">
+                                    <span class="read-time">5 min read</span>
+                                    <a href="https://www.britishvogue.com/article/sandalwood-perfume-ingredient-guide" target="_blank" class="read-more">Read More</a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Post 6 -->
+                        <article class="blog-post-card" style="--order: 6;">
+                            <div class="post-image" style="background: linear-gradient(135deg, #f5e6f0, #f0d6e6);">
+                                <div class="post-category">Customer Stories</div>
+                                <i class="fas fa-heart" style="position: absolute; bottom: 20px; right: 20px; font-size: 2.5rem; color: rgba(139, 69, 19, 0.2);"></i>
+                            </div>
+                            <div class="post-content">
+                                <span class="post-date">September 10, 2025</span>
+                                <h3>Love in a Bottle: How Scentimental Helped Recreate a Lost Memory</h3>
+                                <p>Read the touching story of a customer who used our custom service to recreate her grandmother's signature scent.</p>
+                                <div class="post-meta">
+                                    <span class="read-time">8 min read</span>
+                                    <a href="https://www.theguardian.com/lifeandstyle/2021/mar/28/scent-of-a-woman-how-perfume-can-help-us-remember-lost-loved-ones" target="_blank" class="read-more">Read More</a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    
+
+                <!-- Sidebar -->
+                <aside class="blog-sidebar">
+                    <!-- Search -->
+                    <div class="sidebar-widget">
+                        <h3>Search</h3>
+                        <div class="search-box">
+                            <input type="text" placeholder="Search the journal..." id="searchInput">
+                            <button type="submit"><i class="fas fa-search"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Categories -->
+                    <div class="sidebar-widget">
+                        <h3>Categories</h3>
+                        <ul class="category-list">
+                            <li><a href="#" class="active" data-category="all">All Articles <span>24</span></a></li>
+                            <li><a href="#" data-category="scent-stories">Scent Stories <span>8</span></a></li>
+                            <li><a href="#" data-category="tips-guides">Tips & Guides <span>6</span></a></li>
+                            <li><a href="#" data-category="behind-scenes">Behind the Scenes <span>4</span></a></li>
+                            <li><a href="#" data-category="seasonal">Seasonal Scents <span>3</span></a></li>
+                            <li><a href="#" data-category="ingredient">Ingredient Spotlight <span>2</span></a></li>
+                            <li><a href="#" data-category="customer">Customer Stories <span>1</span></a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Popular Posts -->
+                    <div class="sidebar-widget">
+                        <h3>Popular Reads</h3>
+                        <div class="popular-posts">
+                            <article class="popular-post">
+                                <div class="popular-post-image"></div>
+                                <div class="popular-post-content">
+                                    <h4>How to Choose Your Signature Scent</h4>
+                                    <span class="post-date">Sep 5, 2025</span>
+                                </div>
+                            </article>
+                            <article class="popular-post">
+                                <div class="popular-post-image"></div>
+                                <div class="popular-post-content">
+                                    <h4>The History of Perfume in the Philippines</h4>
+                                    <span class="post-date">Aug 20, 2025</span>
+                                </div>
+                            </article>
+                            <article class="popular-post">
+                                <div class="popular-post-image"></div>
+                                <div class="popular-post-content">
+                                    <h4>Understanding Perfume Notes: A Beginner's Guide</h4>
+                                    <span class="post-date">Aug 10, 2025</span>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+
+                    <!-- Newsletter Widget -->
+                    <div class="sidebar-widget newsletter-widget">
+                        <h3>Subscribe to Our Journal</h3>
+                        <p>Get new articles delivered directly to your inbox</p>
+                        <form class="sidebar-newsletter-form">
+                            <input type="email" placeholder="Your email address" required id="sidebarEmail">
+                            <button type="submit" class="btn">Subscribe</button>
+                        </form>
+                    </div>
+
+                    <!-- Tags -->
+                    <div class="sidebar-widget">
+                        <h3>Popular Tags</h3>
+                        <div class="tag-cloud">
+                            <a href="#" data-tag="fragrance">Fragrance</a>
+                            <a href="#" data-tag="memories">Memories</a>
+                            <a href="#" data-tag="custom">Custom Scents</a>
+                            <a href="#" data-tag="tips">Perfume Tips</a>
+                            <a href="#" data-tag="stories">Scent Stories</a>
+                            <a href="#" data-tag="luxury">Luxury</a>
+                            <a href="#" data-tag="emotions">Emotions</a>
+                            <a href="#" data-tag="seasonal">Seasonal</a>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter-section">
+        <div class="container">
+            <div class="newsletter-content">
+                <h2>Never Miss a Scent Story</h2>
+                <p>Subscribe to our newsletter for exclusive content, new fragrance launches, and special offers.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Your email address" required id="mainNewsletterEmail">
+                    <button type="submit" class="btn btn-primary">Subscribe Now</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-column">
+                    <h3>Scentimental</h3>
+                    <p class="footer-description">Creating fragrances that capture emotions, memories, and individuality. Each perfume tells a unique story worth remembering.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="shop.html"><i class="fas fa-chevron-right"></i> Shop All</a></li>
+                        <li><a href="customize.html"><i class="fas fa-chevron-right"></i> Customize</a></li>
+                        <li><a href="blog.html"><i class="fas fa-chevron-right"></i> Journal</a></li>
+                        <li><a href="about.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Help & Support</h3> <!-- CHANGED FROM Customer Service -->
+                    <ul>
+                        <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact Us</a></li>
+                        <li><a href="customer-service.html"><i class="fas fa-headset"></i> Help Center</a></li> <!-- ADDED THIS LINE -->
+                        <li><a href="customer-service.html#faq"><i class="fas fa-question-circle"></i> FAQ</a></li>
+                        <li><a href="customer-service.html#shipping"><i class="fas fa-shipping-fast"></i> Shipping Info</a></li>
+                        <li><a href="customer-service.html#returns"><i class="fas fa-exchange-alt"></i> Returns Policy</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Studio Info</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> <a href="mailto:hello@scentimental.com">hello@scentimental.com</a></li>
+                        <li><i class="fas fa-phone"></i> <a href="tel:+63281234567">(02) 8123-4567</a></li>
+                        <li><i class="fas fa-map-marker-alt"></i> Makati City, Philippines</li>
+                        <li><i class="fas fa-clock"></i> Mon-Sat: 9AM-6PM</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2026 Scentimental Perfume. All rights reserved. Crafted with passion in the Philippines.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Blog page specific JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set active navigation
+            document.querySelectorAll('#mainNav a').forEach(link => {
+                if (link.getAttribute('href') === 'blog.html') {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+            
+            // Reading progress indicator
+            const readingProgress = document.getElementById('readingProgress');
+            let isScrolling = false;
+            
+            function updateReadingProgress() {
+                const windowHeight = window.innerHeight;
+                const documentHeight = document.documentElement.scrollHeight - windowHeight;
+                const scrolled = window.scrollY;
+                const progress = (scrolled / documentHeight) * 100;
+                
+                readingProgress.style.width = `${progress}%`;
+                
+                // Add scroll effect to header
+                const header = document.querySelector('header');
+                if (scrolled > 100) {
+                    header.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.1)';
+                    header.style.background = 'rgba(255, 250, 240, 0.98)';
+                } else {
+                    header.style.boxShadow = 'none';
+                    header.style.background = 'var(--white)';
+                }
+            }
+            
+            // Debounce scroll events
+            window.addEventListener('scroll', function() {
+                if (!isScrolling) {
+                    window.requestAnimationFrame(function() {
+                        updateReadingProgress();
+                        isScrolling = false;
+                    });
+                    isScrolling = true;
+                }
+            });
+            
+            // Initialize progress
+            updateReadingProgress();
+            
+            // Category filtering
+            const categoryLinks = document.querySelectorAll('.category-list a');
+            const blogCards = document.querySelectorAll('.blog-post-card');
+            const featuredPost = document.querySelector('.featured-post');
+            
+            categoryLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Remove active class from all category links
+                    categoryLinks.forEach(l => l.classList.remove('active'));
+                    
+                    // Add active class to clicked link
+                    this.classList.add('active');
+                    
+                    const category = this.getAttribute('data-category');
+                    
+                    // Filter blog posts
+                    let visibleCount = 0;
+                    
+                    blogCards.forEach(card => {
+                        const cardCategory = card.querySelector('.post-category').textContent.toLowerCase();
+                        const categoryMap = {
+                            'all': () => true,
+                            'scent stories': () => cardCategory.includes('scent stories'),
+                            'tips & guides': () => cardCategory.includes('tips & guides'),
+                            'behind the scenes': () => cardCategory.includes('behind the scenes'),
+                            'seasonal scents': () => cardCategory.includes('seasonal'),
+                            'ingredient spotlight': () => cardCategory.includes('ingredient'),
+                            'customer stories': () => cardCategory.includes('customer')
+                        };
+                        
+                        const shouldShow = categoryMap[category] ? categoryMap[category]() : true;
+                        
+                        if (shouldShow) {
+                            card.style.display = 'block';
+                            visibleCount++;
+                            setTimeout(() => {
+                                card.style.opacity = '1';
+                                card.style.transform = 'translateY(0)';
+                            }, 100);
+                        } else {
+                            card.style.opacity = '0';
+                            card.style.transform = 'translateY(20px)';
+                            setTimeout(() => {
+                                card.style.display = 'none';
+                            }, 300);
+                        }
+                    });
+                    
+                    // Show/hide featured post based on category
+                    if (category === 'all') {
+                        featuredPost.style.display = 'grid';
+                    } else {
+                        featuredPost.style.display = 'none';
+                    }
+                    
+                    // Show notification
+                    if (category === 'all') {
+                        showNotification('Showing all articles', 'info');
+                    } else {
+                        showNotification(`Filtered by ${this.textContent.split(' ')[0]}`, 'info');
+                    }
+                });
+            });
+            
+            // Search functionality
+            const searchInput = document.getElementById('searchInput');
+            searchInput.addEventListener('keyup', function(e) {
+                const searchTerm = this.value.toLowerCase().trim();
+                
+                if (searchTerm.length < 2) {
+                    // Show all posts if search term is too short
+                    blogCards.forEach(card => {
+                        card.style.display = 'block';
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    });
+                    return;
+                }
+                
+                let foundCount = 0;
+                
+                blogCards.forEach(card => {
+                    const title = card.querySelector('h3').textContent.toLowerCase();
+                    const content = card.querySelector('p').textContent.toLowerCase();
+                    const category = card.querySelector('.post-category').textContent.toLowerCase();
+                    
+                    if (title.includes(searchTerm) || content.includes(searchTerm) || category.includes(searchTerm)) {
+                        card.style.display = 'block';
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                        foundCount++;
+                    } else {
+                        card.style.opacity = '0';
+                        card.style.transform = 'translateY(20px)';
+                        setTimeout(() => {
+                            card.style.display = 'none';
+                        }, 300);
+                    }
+                });
+                
+                if (foundCount > 0) {
+                    showNotification(`Found ${foundCount} article${foundCount !== 1 ? 's' : ''}`, 'success');
+                } else if (searchTerm.length >= 2) {
+                    showNotification('No articles found', 'info');
+                }
+            });
+            
+            // Read More buttons - Handle both internal and external links
+            const readMoreLinks = document.querySelectorAll('.read-more, .read-more-btn');
+            readMoreLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    const href = this.getAttribute('href');
+                    
+                    // Check if it's an external link (starts with http)
+                    if (href && href.startsWith('http')) {
+                        // For external links, show notification but allow default navigation
+                        const articleTitle = this.closest('article').querySelector('h2, h3').textContent;
+                        showNotification(`Opening article: ${articleTitle}`, 'info');
+                        
+                        // Open in new tab
+                        window.open(href, '_blank');
+                        e.preventDefault(); // Prevent default to control the new tab opening
+                    } else {
+                        // For internal links (that currently have #), prevent default
+                        e.preventDefault();
+                        
+                        const articleTitle = this.closest('article').querySelector('h2, h3').textContent;
+                        showNotification(`Opening: ${articleTitle}`, 'info');
+                        
+                        // In a real application, this would navigate to the article page
+                        setTimeout(() => {
+                            console.log(`Would navigate to article: ${articleTitle}`);
+                        }, 500);
+                    }
+                });
+            });
+            
+            // Popular post clicks
+            const popularPosts = document.querySelectorAll('.popular-post');
+            popularPosts.forEach(post => {
+                post.addEventListener('click', function() {
+                    const postTitle = this.querySelector('h4').textContent;
+                    showNotification(`Opening: ${postTitle}`, 'info');
+                });
+            });
+            
+            // Tag cloud filtering
+            const tagLinks = document.querySelectorAll('.tag-cloud a');
+            tagLinks.forEach(tag => {
+                tag.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const tagName = this.getAttribute('data-tag') || this.textContent.toLowerCase();
+                    
+                    // Filter articles by tag
+                    let foundCount = 0;
+                    
+                    blogCards.forEach(card => {
+                        const content = card.querySelector('p').textContent.toLowerCase();
+                        const title = card.querySelector('h3').textContent.toLowerCase();
+                        
+                        if (content.includes(tagName) || title.includes(tagName)) {
+                            card.style.display = 'block';
+                            card.style.opacity = '1';
+                            card.style.transform = 'translateY(0)';
+                            foundCount++;
+                        } else {
+                            card.style.opacity = '0';
+                            card.style.transform = 'translateY(20px)';
+                            setTimeout(() => {
+                                card.style.display = 'none';
+                            }, 300);
+                        }
+                    });
+                    
+                    showNotification(`Showing articles tagged: ${tagName}`, 'info');
+                });
+            });
+            
+            // Newsletter subscription
+            const newsletterForms = document.querySelectorAll('.newsletter-form, .sidebar-newsletter-form');
+            newsletterForms.forEach(form => {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const emailInput = this.querySelector('input[type="email"]');
+                    const email = emailInput.value.trim();
+                    
+                    if (email && validateEmail(email)) {
+                        showNotification(`Thank you for subscribing with ${email}!`, 'success');
+                        emailInput.value = '';
+                        
+                        // Add to cart animation
+                        const cartCount = document.querySelector('.cart-count');
+                        cartCount.textContent = parseInt(cartCount.textContent) + 1;
+                        
+                        // Cart icon animation
+                        const cartIcon = document.querySelector('.cart-icon');
+                        cartIcon.style.transform = 'scale(1.2)';
+                        setTimeout(() => {
+                            cartIcon.style.transform = 'scale(1)';
+                        }, 300);
+                    } else {
+                        showNotification('Please enter a valid email address', 'error');
+                    }
+                });
+            });
+            
+         
+                    
+                    // Remove active class from all page links
+                    pageLinks.forEach(l => l.classList.remove('active'));
+                    
+                    // Add active class to clicked link
+                    this.classList.add('active');
+                    
+                    const pageNum = this.textContent;
+                    showNotification(`Loading page ${pageNum}...`, 'info');
+                    
+                    // Scroll to top
+                    window.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+                });
+            });
+            
+            // Email validation function
+            function validateEmail(email) {
+                const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return re.test(email);
+            }
+            
+            // Notification function
+            function showNotification(message, type = 'info') {
+                // Remove existing notifications
+                const existingNotifications = document.querySelectorAll('.custom-notification');
+                existingNotifications.forEach(notification => {
+                    notification.remove();
+                });
+                
+                // Create notification element
+                const notification = document.createElement('div');
+                notification.className = `custom-notification ${type}`;
+                notification.style.cssText = `
+                    position: fixed;
+                    top: 100px;
+                    right: 20px;
+                    background: ${type === 'success' ? 'linear-gradient(135deg, var(--gold), var(--rich-gold))' : 
+                                type === 'error' ? '#dc3545' : '#17a2b8'};
+                    color: white;
+                    padding: 15px 25px;
+                    border-radius: 10px;
+                    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+                    z-index: 9999;
+                    transform: translateX(150%);
+                    transition: transform 0.3s ease;
+                    max-width: 300px;
+                    font-weight: 600;
+                    font-family: 'Playfair Display', serif;
+                `;
+                
+                // Add icon
+                let icon = 'fa-info-circle';
+                if (type === 'success') icon = 'fa-check-circle';
+                if (type === 'error') icon = 'fa-exclamation-circle';
+                
+                notification.innerHTML = `<i class="fas ${icon}" style="margin-right: 10px;"></i>${message}`;
+                document.body.appendChild(notification);
+                
+                // Animate in
+                setTimeout(() => {
+                    notification.style.transform = 'translateX(0)';
+                }, 10);
+                
+                // Remove after 3 seconds
+                setTimeout(() => {
+                    notification.style.transform = 'translateX(150%)';
+                    setTimeout(() => {
+                        if (notification.parentNode) {
+                            notification.remove();
+                        }
+                    }, 300);
+                }, 3000);
+            }
+            
+            // Add hover effects to blog cards
+            blogCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-10px) scale(1.02)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+            
+            // Featured post hover effect
+            if (featuredPost) {
+                featuredPost.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px)';
+                    this.style.boxShadow = '0 20px 40px rgba(139, 69, 19, 0.15)';
+                });
+                
+                featuredPost.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                    this.style.boxShadow = '0 10px 30px rgba(139, 69, 19, 0.1)';
+                });
+            }
+            
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scentimental Journal | Perfume Stories & Tips</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Blog Section Styles */
+        .blog-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, rgba(255, 250, 240, 0.5) 0%, rgba(245, 240, 235, 0.3) 100%);
+        }
+        
+        .blog-container {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 40px;
+        }
+        
+        @media (max-width: 992px) {
+            .blog-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Featured Post */
+        .featured-post {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(139, 69, 19, 0.1);
+            margin-bottom: 60px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+        
+        @media (max-width: 768px) {
+            .featured-post {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .featured-post-image {
+            height: 400px;
+            background: linear-gradient(135deg, #f9f5f0, #f0e6d6);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .featured-post-image .post-category {
+            position: absolute;
+            top: 25px;
+            left: 25px;
+            background: linear-gradient(135deg, var(--gold), var(--rich-gold));
+            color: var(--cream);
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .featured-post-content {
+            padding: 50px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .featured-post-content .post-date {
+            color: var(--gold);
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+        
+        .featured-post-content h2 {
+            color: var(--chocolate);
+            font-family: 'Cinzel', serif;
+            font-size: 2.2rem;
+            margin-bottom: 25px;
+            line-height: 1.3;
+        }
+        
+        .featured-post-content p {
+            color: var(--brown);
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+        
+        .read-more-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            font-family: 'Cormorant Garamond', serif;
+        }
+        
+        .read-more-btn:hover {
+            color: var(--chocolate);
+            gap: 15px;
+        }
+        
+        /* Blog Posts Grid */
+        .blog-posts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        @media (max-width: 768px) {
+            .blog-posts-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .blog-post-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+        
+        .blog-post-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+        }
+        
+        .post-image {
+            height: 220px;
+            background: linear-gradient(135deg, #f0f5e6, #e6f0d6);
+            position: relative;
+        }
+        
+        .post-image .post-category {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--white);
+            color: var(--chocolate);
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .post-content {
+            padding: 25px;
+        }
+        
+        .post-date {
+            color: var(--gold);
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: block;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+        }
+        
+        .post-content h3 {
+            color: var(--chocolate);
+            font-family: 'Cinzel', serif;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+        
+        .post-content p {
+            color: var(--brown);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .post-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 15px;
+            border-top: 1px solid rgba(139, 69, 19, 0.1);
+        }
+        
+        .read-time {
+            color: var(--brown);
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        .read-more {
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+        
+        .read-more:hover {
+            color: var(--chocolate);
+        }
+        
+        
+        .page-link {
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--white);
+            color: var(--chocolate);
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+        
+        .page-link:hover,
+        .page-link.active {
+            background: linear-gradient(135deg, var(--gold), var(--rich-gold));
+            color: var(--cream);
+            border-color: var(--gold);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(184, 115, 51, 0.2);
+        }
+        
+        .page-dots {
+            display: flex;
+            align-items: center;
+            color: var(--brown);
+            padding: 0 10px;
+        }
+        
+        /* Blog Sidebar */
+        .blog-sidebar {
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+        }
+        
+        .sidebar-widget {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+        
+        .sidebar-widget h3 {
+            color: var(--chocolate);
+            font-family: 'Cinzel', serif;
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(184, 115, 51, 0.1);
+        }
+        
+        /* Search Box */
+        .search-box {
+            position: relative;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 15px 50px 15px 20px;
+            border: 2px solid rgba(139, 69, 19, 0.1);
+            border-radius: 10px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem;
+            color: var(--chocolate);
+            transition: all 0.3s ease;
+            background: rgba(245, 240, 235, 0.5);
+        }
+        
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--gold);
+            background: var(--white);
+        }
+        
+        .search-box button {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: transparent;
+            border: none;
+            color: var(--gold);
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+        
+        /* Category List */
+        .category-list {
+            list-style: none;
+        }
+        
+        .category-list li {
+            margin-bottom: 12px;
+        }
+        
+        .category-list a {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--brown);
+            text-decoration: none;
+            padding: 12px 15px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .category-list a:hover,
+        .category-list a.active {
+            background: linear-gradient(135deg, rgba(184, 115, 51, 0.1), rgba(214, 162, 94, 0.15));
+            color: var(--chocolate);
+            padding-left: 20px;
+        }
+        
+        .category-list a span {
+            background: var(--light-gray);
+            color: var(--chocolate);
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        .category-list a.active span,
+        .category-list a:hover span {
+            background: var(--gold);
+            color: var(--cream);
+        }
+        
+        /* Popular Posts */
+        .popular-posts {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .popular-post {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(139, 69, 19, 0.1);
+        }
+        
+        .popular-post:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+        
+        .popular-post-image {
+            width: 70px;
+            height: 70px;
+            min-width: 70px;
+            background: linear-gradient(135deg, #f0e6d6, #e6d6c5);
+            border-radius: 10px;
+        }
+        
+        .popular-post-content h4 {
+            color: var(--chocolate);
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+        
+        .popular-post-content .post-date {
+            color: var(--brown);
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        /* Newsletter Widget */
+        .newsletter-widget {
+            background: linear-gradient(135deg, var(--gold), var(--rich-gold));
+            color: var(--cream);
+        }
+        
+        .newsletter-widget h3 {
+            color: var(--cream);
+            border-bottom-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .newsletter-widget p {
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+        
+        .sidebar-newsletter-form input {
+            width: 100%;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem;
+            color: var(--chocolate);
+            background: rgba(255, 255, 255, 0.95);
+        }
+        
+        .sidebar-newsletter-form input:focus {
+            outline: none;
+            background: var(--white);
+        }
+        
+        .sidebar-newsletter-form .btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--chocolate);
+            color: var(--cream);
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .sidebar-newsletter-form .btn:hover {
+            background: var(--cream);
+            color: var(--chocolate);
+            transform: translateY(-2px);
+        }
+        
+        /* Tag Cloud */
+        .tag-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .tag-cloud a {
+            padding: 8px 16px;
+            background: rgba(184, 115, 51, 0.1);
+            color: var(--chocolate);
+            text-decoration: none;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .tag-cloud a:hover {
+            background: linear-gradient(135deg, var(--gold), var(--rich-gold));
+            color: var(--cream);
+            transform: translateY(-2px);
+        }
+        
+        /* Newsletter Section */
+        .newsletter-section {
+            background: linear-gradient(135deg, rgba(139, 69, 19, 0.1), rgba(120, 53, 15, 0.05));
+            padding: 80px 0;
+            margin-top: 60px;
+        }
+        
+        .newsletter-content {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .newsletter-content h2 {
+            color: var(--chocolate);
+            font-family: 'Cinzel', serif;
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+        
+        .newsletter-content p {
+            color: var(--brown);
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            gap: 15px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        @media (max-width: 576px) {
+            .newsletter-form {
+                flex-direction: column;
+            }
+        }
+        
+        .newsletter-form input {
+            flex: 1;
+            padding: 18px 25px;
+            border: 2px solid rgba(139, 69, 19, 0.1);
+            border-radius: 10px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem;
+            color: var(--chocolate);
+            background: var(--white);
+        }
+        
+        .newsletter-form input:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+        
+        .newsletter-form .btn {
+            padding: 18px 35px;
+            background: linear-gradient(135deg, var(--gold), var(--rich-gold));
+            color: var(--cream);
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+        }
+        
+        .newsletter-form .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(184, 115, 51, 0.3);
+        }
+        
+        /* Animation for blog cards */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .blog-post-card {
+            animation: fadeInUp 0.6s ease forwards;
+            animation-delay: calc(var(--order) * 0.1s);
+            opacity: 0;
+        }
+        
+        /* Reading progress indicator */
+        .reading-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gold), var(--rich-gold));
+            z-index: 9999;
+            transition: width 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- Reading Progress Indicator -->
+    <div class="reading-progress" id="readingProgress"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <img src="images/logo.png" alt="Scentimental Logo" class="logo-img">
+            </a>
+            
+            <div class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <nav>
+                <ul id="mainNav">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="customize.html">Customize</a></li>
+                    <li><a href="blog.html" class="active">Journal</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="customer-service.html">Help Center</a></li> <!-- ADDED THIS LINE -->
+                </ul>
+            </nav>
+            
+            <div class="header-icons">
+                <a href="#" class="user-icon">
+                    <i class="fas fa-user"></i>
+                </a>
+                <a href="cart.html" class="cart-icon">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count">3</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>The Scentimental Journal</h1>
+            <p>Stories, tips, and insights from the world of emotional perfumery</p>
+        </div>
+    </section>
+
+    <!-- Blog Content -->
+    <section class="blog-section">
+        <div class="container">
+            <div class="blog-container">
+                <!-- Main Blog Content -->
+                <div class="blog-main">
+                    <!-- Featured Post -->
+                    <article class="featured-post">
+                        <div class="featured-post-image">
+                            <div class="post-category">Featured</div>
+                            <i class="fas fa-brain" style="font-size: 5rem; color: rgba(139, 69, 19, 0.2);"></i>
+                        </div>
+                        <div class="featured-post-content">
+                            <span class="post-date">September 01, 2024</span>
+                            <h2>The Psychology of Scent: How Fragrances Shape Our Memories</h2>
+                            <p>Discover the fascinating connection between scent, memory, and emotion. Learn how specific fragrances can trigger powerful memories and why certain scents make us feel nostalgic, joyful, or calm.</p>
+                            <a href="https://www.odeurvalley.com/blogs/news/the-psychology-of-scent-how-fragrances-shape-our-emotions-and-memories" target="_blank" class="read-more-btn">Read Full Story <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </article>
+
+                    <!-- Blog Posts Grid -->
+                    <div class="blog-posts-grid">
+                        <!-- Post 1 -->
+                        <article class="blog-post-card" style="--order: 1;">
+                            <div class="post-image">
+                                <div class="post-category">Scent Stories</div>
+                                <i class="fas fa-book-open" style="position: absolute; bottom: 20px; right: 20px; font-size: 2.5rem; color: rgba(139, 69, 19, 0.2);"></i>
+                            </div>
+                            <div class="post-content">
+                                <span class="post-date">October 10, 2025</span>
+                                <h3>Creating "Memory Lane": The Story Behind Our Bestseller</h3>
+                                <p>Learn how our master perfumers translated childhood memories of summer gardens into our most beloved fragrance.</p>
+                                <div class="post-meta">
+                                    <span class="read-time">5 min read</span>
+                                    <a href="https://www.perfumerflavorist.com/fragrance/trends/consumer/article/23010033/how-the-perfume-industry-is-using-scents-to-trigger-memories" target="_blank" class="read-more">Read More</a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Post 2 -->
+                        <article class="blog-post-card" style="--order: 2;">
+                            <div class="post-image" style="background: linear-gradient(135deg, #f0f5e6, #e6f0d6);">
+                                <div class="post-category">Tips & Guides</div>
+                                <i class="fas fa-gem" style="position: absolute; bottom: 20px; right: 20px; font-size: 2.5rem; color: rgba(139, 69, 19, 0.2);"></i>
+                            </div>
+                            <div class="post-content">
+                                <span class="post-date">October 5, 2025</span>
+                                <h3>How to Layer Scents Like a Perfume Expert</h3>
+                                <p>Master the art of fragrance layering to create your own unique scent combinations that evolve throughout the day.</p>
+                                <div class="post-meta">
+                                    <span class="read-time">4 min read</span>
+                                    <a href="https://www.gq.com/story/how-to-layer-fragrance" target="_blank" class="read-more">Read More</a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Post 3 -->
+                        <article class="blog-post-card" style="--order: 3;">
+                            <div class="post-image" style="background: linear-gradient(135deg, #f9f0f5, #f5e6ef);">
+                                <div class="post-category">Behind the Scenes</div>
+                                <i class="fas fa-flask" style="position: absolute; bottom: 20px; right: 20px; font-size: 2.5rem; color: rgba(139, 69, 19, 0.2);"></i>
+                            </div>
+                            <div class="post-content">
+                                <span class="post-date">September 28, 2025</span>
+                                <h3>The Art of Custom Perfume Creation: A Day with Our Master Perfumer</h3>
+                                <p>Go behind the scenes and discover what goes into creating a completely custom fragrance from concept to bottle.</p>
+                                <div class="post-meta">
+                                    <span class="read-time">7 min read</span>
+                                    <a href="https://www.harpersbazaar.com/uk/beauty/fragrance/a29679141/how-to-make-perfume/" target="_blank" class="read-more">Read More</a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Post 4 -->
+                        <article class="blog-post-card" style="--order: 4;">
+                            <div class="post-image" style="background: linear-gradient(135deg, #f5f0e6, #f0e6d6);">
+                                <div class="post-category">Seasonal Scents</div>
+                                <i class="fas fa-leaf" style="position: absolute; bottom: 20px; right: 20px; font-size: 2.5rem; color: rgba(139, 69, 19, 0.2);"></i>
+                            </div>
+                            <div class="post-content">
+                                <span class="post-date">September 20, 2025</span>
+                                <h3>Autumn Fragrances: Capturing the Essence of Fall</h3>
+                                <p>Explore the perfect scents for autumn, from cozy amber notes to crisp apple accords that capture the season's magic.</p>
+                                <div class="post-meta">
+                                    <span class="read-time">6 min read</span>
+                                    <a href="https://www.vogue.com/article/best-fall-fragrances" target="_blank" class="read-more">Read More</a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Post 5 -->
+                        <article class="blog-post-card" style="--order: 5;">
+                            <div class="post-image" style="background: linear-gradient(135deg, #e6f5f0, #d6f0e6);">
+                                <div class="post-category">Ingredient Spotlight</div>
+                                <i class="fas fa-tree" style="position: absolute; bottom: 20px; right: 20px; font-size: 2.5rem; color: rgba(139, 69, 19, 0.2);"></i>
+                            </div>
+                            <div class="post-content">
+                                <span class="post-date">September 15, 2025</span>
+                                <h3>Sandalwood: The Soul of Luxury Perfumery</h3>
+                                <p>Discover why sandalwood has been prized for centuries and how we source the finest quality for our fragrances.</p>
+                                <div class="post-meta">
+                                    <span class="read-time">5 min read</span>
+                                    <a href="https://www.britishvogue.com/article/sandalwood-perfume-ingredient-guide" target="_blank" class="read-more">Read More</a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Post 6 -->
+                        <article class="blog-post-card" style="--order: 6;">
+                            <div class="post-image" style="background: linear-gradient(135deg, #f5e6f0, #f0d6e6);">
+                                <div class="post-category">Customer Stories</div>
+                                <i class="fas fa-heart" style="position: absolute; bottom: 20px; right: 20px; font-size: 2.5rem; color: rgba(139, 69, 19, 0.2);"></i>
+                            </div>
+                            <div class="post-content">
+                                <span class="post-date">September 10, 2025</span>
+                                <h3>Love in a Bottle: How Scentimental Helped Recreate a Lost Memory</h3>
+                                <p>Read the touching story of a customer who used our custom service to recreate her grandmother's signature scent.</p>
+                                <div class="post-meta">
+                                    <span class="read-time">8 min read</span>
+                                    <a href="https://www.theguardian.com/lifeandstyle/2021/mar/28/scent-of-a-woman-how-perfume-can-help-us-remember-lost-loved-ones" target="_blank" class="read-more">Read More</a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                  
+                <!-- Sidebar -->
+                <aside class="blog-sidebar">
+                    <!-- Search -->
+                    <div class="sidebar-widget">
+                        <h3>Search</h3>
+                        <div class="search-box">
+                            <input type="text" placeholder="Search the journal..." id="searchInput">
+                            <button type="submit"><i class="fas fa-search"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Categories -->
+                    <div class="sidebar-widget">
+                        <h3>Categories</h3>
+                        <ul class="category-list">
+                            <li><a href="#" class="active" data-category="all">All Articles <span>24</span></a></li>
+                            <li><a href="#" data-category="scent-stories">Scent Stories <span>8</span></a></li>
+                            <li><a href="#" data-category="tips-guides">Tips & Guides <span>6</span></a></li>
+                            <li><a href="#" data-category="behind-scenes">Behind the Scenes <span>4</span></a></li>
+                            <li><a href="#" data-category="seasonal">Seasonal Scents <span>3</span></a></li>
+                            <li><a href="#" data-category="ingredient">Ingredient Spotlight <span>2</span></a></li>
+                            <li><a href="#" data-category="customer">Customer Stories <span>1</span></a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Popular Posts -->
+                    <div class="sidebar-widget">
+                        <h3>Popular Reads</h3>
+                        <div class="popular-posts">
+                            <article class="popular-post">
+                                <div class="popular-post-image"></div>
+                                <div class="popular-post-content">
+                                    <h4>How to Choose Your Signature Scent</h4>
+                                    <span class="post-date">Sep 5, 2025</span>
+                                </div>
+                            </article>
+                            <article class="popular-post">
+                                <div class="popular-post-image"></div>
+                                <div class="popular-post-content">
+                                    <h4>The History of Perfume in the Philippines</h4>
+                                    <span class="post-date">Aug 20, 2025</span>
+                                </div>
+                            </article>
+                            <article class="popular-post">
+                                <div class="popular-post-image"></div>
+                                <div class="popular-post-content">
+                                    <h4>Understanding Perfume Notes: A Beginner's Guide</h4>
+                                    <span class="post-date">Aug 10, 2025</span>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+
+                    <!-- Newsletter Widget -->
+                    <div class="sidebar-widget newsletter-widget">
+                        <h3>Subscribe to Our Journal</h3>
+                        <p>Get new articles delivered directly to your inbox</p>
+                        <form class="sidebar-newsletter-form">
+                            <input type="email" placeholder="Your email address" required id="sidebarEmail">
+                            <button type="submit" class="btn">Subscribe</button>
+                        </form>
+                    </div>
+
+                    <!-- Tags -->
+                    <div class="sidebar-widget">
+                        <h3>Popular Tags</h3>
+                        <div class="tag-cloud">
+                            <a href="#" data-tag="fragrance">Fragrance</a>
+                            <a href="#" data-tag="memories">Memories</a>
+                            <a href="#" data-tag="custom">Custom Scents</a>
+                            <a href="#" data-tag="tips">Perfume Tips</a>
+                            <a href="#" data-tag="stories">Scent Stories</a>
+                            <a href="#" data-tag="luxury">Luxury</a>
+                            <a href="#" data-tag="emotions">Emotions</a>
+                            <a href="#" data-tag="seasonal">Seasonal</a>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter-section">
+        <div class="container">
+            <div class="newsletter-content">
+                <h2>Never Miss a Scent Story</h2>
+                <p>Subscribe to our newsletter for exclusive content, new fragrance launches, and special offers.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Your email address" required id="mainNewsletterEmail">
+                    <button type="submit" class="btn btn-primary">Subscribe Now</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-column">
+                    <h3>Scentimental</h3>
+                    <p class="footer-description">Creating fragrances that capture emotions, memories, and individuality. Each perfume tells a unique story worth remembering.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="shop.html"><i class="fas fa-chevron-right"></i> Shop All</a></li>
+                        <li><a href="customize.html"><i class="fas fa-chevron-right"></i> Customize</a></li>
+                        <li><a href="blog.html"><i class="fas fa-chevron-right"></i> Journal</a></li>
+                        <li><a href="about.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Help & Support</h3> <!-- CHANGED FROM Customer Service -->
+                    <ul>
+                        <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact Us</a></li>
+                        <li><a href="customer-service.html"><i class="fas fa-headset"></i> Help Center</a></li> <!-- ADDED THIS LINE -->
+                        <li><a href="customer-service.html#faq"><i class="fas fa-question-circle"></i> FAQ</a></li>
+                        <li><a href="customer-service.html#shipping"><i class="fas fa-shipping-fast"></i> Shipping Info</a></li>
+                        <li><a href="customer-service.html#returns"><i class="fas fa-exchange-alt"></i> Returns Policy</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Studio Info</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> <a href="mailto:hello@scentimental.com">hello@scentimental.com</a></li>
+                        <li><i class="fas fa-phone"></i> <a href="tel:+63281234567">(02) 8123-4567</a></li>
+                        <li><i class="fas fa-map-marker-alt"></i> Makati City, Philippines</li>
+                        <li><i class="fas fa-clock"></i> Mon-Sat: 9AM-6PM</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2026 Scentimental Perfume. All rights reserved. Crafted with passion in the Philippines.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Blog page specific JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set active navigation
+            document.querySelectorAll('#mainNav a').forEach(link => {
+                if (link.getAttribute('href') === 'blog.html') {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+            
+            // Reading progress indicator
+            const readingProgress = document.getElementById('readingProgress');
+            let isScrolling = false;
+            
+            function updateReadingProgress() {
+                const windowHeight = window.innerHeight;
+                const documentHeight = document.documentElement.scrollHeight - windowHeight;
+                const scrolled = window.scrollY;
+                const progress = (scrolled / documentHeight) * 100;
+                
+                readingProgress.style.width = `${progress}%`;
+                
+                // Add scroll effect to header
+                const header = document.querySelector('header');
+                if (scrolled > 100) {
+                    header.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.1)';
+                    header.style.background = 'rgba(255, 250, 240, 0.98)';
+                } else {
+                    header.style.boxShadow = 'none';
+                    header.style.background = 'var(--white)';
+                }
+            }
+            
+            // Debounce scroll events
+            window.addEventListener('scroll', function() {
+                if (!isScrolling) {
+                    window.requestAnimationFrame(function() {
+                        updateReadingProgress();
+                        isScrolling = false;
+                    });
+                    isScrolling = true;
+                }
+            });
+            
+            // Initialize progress
+            updateReadingProgress();
+            
+            // Category filtering
+            const categoryLinks = document.querySelectorAll('.category-list a');
+            const blogCards = document.querySelectorAll('.blog-post-card');
+            const featuredPost = document.querySelector('.featured-post');
+            
+            categoryLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Remove active class from all category links
+                    categoryLinks.forEach(l => l.classList.remove('active'));
+                    
+                    // Add active class to clicked link
+                    this.classList.add('active');
+                    
+                    const category = this.getAttribute('data-category');
+                    
+                    // Filter blog posts
+                    let visibleCount = 0;
+                    
+                    blogCards.forEach(card => {
+                        const cardCategory = card.querySelector('.post-category').textContent.toLowerCase();
+                        const categoryMap = {
+                            'all': () => true,
+                            'scent stories': () => cardCategory.includes('scent stories'),
+                            'tips & guides': () => cardCategory.includes('tips & guides'),
+                            'behind the scenes': () => cardCategory.includes('behind the scenes'),
+                            'seasonal scents': () => cardCategory.includes('seasonal'),
+                            'ingredient spotlight': () => cardCategory.includes('ingredient'),
+                            'customer stories': () => cardCategory.includes('customer')
+                        };
+                        
+                        const shouldShow = categoryMap[category] ? categoryMap[category]() : true;
+                        
+                        if (shouldShow) {
+                            card.style.display = 'block';
+                            visibleCount++;
+                            setTimeout(() => {
+                                card.style.opacity = '1';
+                                card.style.transform = 'translateY(0)';
+                            }, 100);
+                        } else {
+                            card.style.opacity = '0';
+                            card.style.transform = 'translateY(20px)';
+                            setTimeout(() => {
+                                card.style.display = 'none';
+                            }, 300);
+                        }
+                    });
+                    
+                    // Show/hide featured post based on category
+                    if (category === 'all') {
+                        featuredPost.style.display = 'grid';
+                    } else {
+                        featuredPost.style.display = 'none';
+                    }
+                    
+                    // Show notification
+                    if (category === 'all') {
+                        showNotification('Showing all articles', 'info');
+                    } else {
+                        showNotification(`Filtered by ${this.textContent.split(' ')[0]}`, 'info');
+                    }
+                });
+            });
+            
+            // Search functionality
+            const searchInput = document.getElementById('searchInput');
+            searchInput.addEventListener('keyup', function(e) {
+                const searchTerm = this.value.toLowerCase().trim();
+                
+                if (searchTerm.length < 2) {
+                    // Show all posts if search term is too short
+                    blogCards.forEach(card => {
+                        card.style.display = 'block';
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    });
+                    return;
+                }
+                
+                let foundCount = 0;
+                
+                blogCards.forEach(card => {
+                    const title = card.querySelector('h3').textContent.toLowerCase();
+                    const content = card.querySelector('p').textContent.toLowerCase();
+                    const category = card.querySelector('.post-category').textContent.toLowerCase();
+                    
+                    if (title.includes(searchTerm) || content.includes(searchTerm) || category.includes(searchTerm)) {
+                        card.style.display = 'block';
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                        foundCount++;
+                    } else {
+                        card.style.opacity = '0';
+                        card.style.transform = 'translateY(20px)';
+                        setTimeout(() => {
+                            card.style.display = 'none';
+                        }, 300);
+                    }
+                });
+                
+                if (foundCount > 0) {
+                    showNotification(`Found ${foundCount} article${foundCount !== 1 ? 's' : ''}`, 'success');
+                } else if (searchTerm.length >= 2) {
+                    showNotification('No articles found', 'info');
+                }
+            });
+            
+            // Read More buttons - Handle both internal and external links
+            const readMoreLinks = document.querySelectorAll('.read-more, .read-more-btn');
+            readMoreLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    const href = this.getAttribute('href');
+                    
+                    // Check if it's an external link (starts with http)
+                    if (href && href.startsWith('http')) {
+                        // For external links, show notification but allow default navigation
+                        const articleTitle = this.closest('article').querySelector('h2, h3').textContent;
+                        showNotification(`Opening article: ${articleTitle}`, 'info');
+                        
+                        // Open in new tab
+                        window.open(href, '_blank');
+                        e.preventDefault(); // Prevent default to control the new tab opening
+                    } else {
+                        // For internal links (that currently have #), prevent default
+                        e.preventDefault();
+                        
+                        const articleTitle = this.closest('article').querySelector('h2, h3').textContent;
+                        showNotification(`Opening: ${articleTitle}`, 'info');
+                        
+                        // In a real application, this would navigate to the article page
+                        setTimeout(() => {
+                            console.log(`Would navigate to article: ${articleTitle}`);
+                        }, 500);
+                    }
+                });
+            });
+            
+            // Popular post clicks
+            const popularPosts = document.querySelectorAll('.popular-post');
+            popularPosts.forEach(post => {
+                post.addEventListener('click', function() {
+                    const postTitle = this.querySelector('h4').textContent;
+                    showNotification(`Opening: ${postTitle}`, 'info');
+                });
+            });
+            
+            // Tag cloud filtering
+            const tagLinks = document.querySelectorAll('.tag-cloud a');
+            tagLinks.forEach(tag => {
+                tag.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const tagName = this.getAttribute('data-tag') || this.textContent.toLowerCase();
+                    
+                    // Filter articles by tag
+                    let foundCount = 0;
+                    
+                    blogCards.forEach(card => {
+                        const content = card.querySelector('p').textContent.toLowerCase();
+                        const title = card.querySelector('h3').textContent.toLowerCase();
+                        
+                        if (content.includes(tagName) || title.includes(tagName)) {
+                            card.style.display = 'block';
+                            card.style.opacity = '1';
+                            card.style.transform = 'translateY(0)';
+                            foundCount++;
+                        } else {
+                            card.style.opacity = '0';
+                            card.style.transform = 'translateY(20px)';
+                            setTimeout(() => {
+                                card.style.display = 'none';
+                            }, 300);
+                        }
+                    });
+                    
+                    showNotification(`Showing articles tagged: ${tagName}`, 'info');
+                });
+            });
+            
+            // Newsletter subscription
+            const newsletterForms = document.querySelectorAll('.newsletter-form, .sidebar-newsletter-form');
+            newsletterForms.forEach(form => {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const emailInput = this.querySelector('input[type="email"]');
+                    const email = emailInput.value.trim();
+                    
+                    if (email && validateEmail(email)) {
+                        showNotification(`Thank you for subscribing with ${email}!`, 'success');
+                        emailInput.value = '';
+                        
+                        // Add to cart animation
+                        const cartCount = document.querySelector('.cart-count');
+                        cartCount.textContent = parseInt(cartCount.textContent) + 1;
+                        
+                        // Cart icon animation
+                        const cartIcon = document.querySelector('.cart-icon');
+                        cartIcon.style.transform = 'scale(1.2)';
+                        setTimeout(() => {
+                            cartIcon.style.transform = 'scale(1)';
+                        }, 300);
+                    } else {
+                        showNotification('Please enter a valid email address', 'error');
+                    }
+                });
+            });
+            
+           
+            // Email validation function
+            function validateEmail(email) {
+                const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return re.test(email);
+            }
+            
+            // Notification function
+            function showNotification(message, type = 'info') {
+                // Remove existing notifications
+                const existingNotifications = document.querySelectorAll('.custom-notification');
+                existingNotifications.forEach(notification => {
+                    notification.remove();
+                });
+                
+                // Create notification element
+                const notification = document.createElement('div');
+                notification.className = `custom-notification ${type}`;
+                notification.style.cssText = `
+                    position: fixed;
+                    top: 100px;
+                    right: 20px;
+                    background: ${type === 'success' ? 'linear-gradient(135deg, var(--gold), var(--rich-gold))' : 
+                                type === 'error' ? '#dc3545' : '#17a2b8'};
+                    color: white;
+                    padding: 15px 25px;
+                    border-radius: 10px;
+                    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+                    z-index: 9999;
+                    transform: translateX(150%);
+                    transition: transform 0.3s ease;
+                    max-width: 300px;
+                    font-weight: 600;
+                    font-family: 'Playfair Display', serif;
+                `;
+                
+                // Add icon
+                let icon = 'fa-info-circle';
+                if (type === 'success') icon = 'fa-check-circle';
+                if (type === 'error') icon = 'fa-exclamation-circle';
+                
+                notification.innerHTML = `<i class="fas ${icon}" style="margin-right: 10px;"></i>${message}`;
+                document.body.appendChild(notification);
+                
+                // Animate in
+                setTimeout(() => {
+                    notification.style.transform = 'translateX(0)';
+                }, 10);
+                
+                // Remove after 3 seconds
+                setTimeout(() => {
+                    notification.style.transform = 'translateX(150%)';
+                    setTimeout(() => {
+                        if (notification.parentNode) {
+                            notification.remove();
+                        }
+                    }, 300);
+                }, 3000);
+            }
+            
+            // Add hover effects to blog cards
+            blogCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-10px) scale(1.02)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+            
+            // Featured post hover effect
+            if (featuredPost) {
+                featuredPost.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px)';
+                    this.style.boxShadow = '0 20px 40px rgba(139, 69, 19, 0.15)';
+                });
+                
+                featuredPost.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                    this.style.boxShadow = '0 10px 30px rgba(139, 69, 19, 0.1)';
+                });
+            }
+            
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+</html>

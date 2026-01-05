@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Scentimental | Our Story, Mission & Team</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Team Section Photo Styles */
+        .team-member-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 5px solid var(--cream);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            position: relative;
+            background: var(--light-gray); /* Fallback background */
+        }
+        
+        .member-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .member-initials {
+            display: none; /* Hidden since we have photos */
+        }
+        
+        .team-member-card:hover .team-member-image {
+            transform: scale(1.05);
+            transition: transform 0.3s ease;
+        }
+        
+        @media (max-width: 768px) {
+            .team-member-image {
+                width: 120px;
+                height: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+<!-- Header -->
+<header>
+    <div class="container header-container">
+        <a href="index.html" class="logo">
+            <img src="images/logo.png" alt="Scentimental Logo" class="logo-img">
+        </a>
+        
+        <div class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="fas fa-bars"></i>
+        </div>
+        
+        <nav>
+            <ul id="mainNav">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="customize.html">Customize</a></li>
+                <li><a href="blog.html">Journal</a></li>
+                <li><a href="about.html" class="active">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="customer-service.html">Help Center</a></li>
+            </ul>
+        </nav>
+        
+        <div class="header-icons">
+            <a href="#" class="user-icon">
+                <i class="fas fa-user"></i>
+            </a>
+            <a href="cart.html" class="cart-icon">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="cart-count">3</span>
+            </a>
+        </div>
+    </div>
+</header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Our Story</h1>
+            <p>Discover the philosophy and people behind Scentimental Perfume</p>
+        </div>
+    </section>
+
+    <!-- Our Story Section -->
+    <section class="our-story-section">
+        <div class="container">
+            <div class="story-content">
+                <div class="story-text">
+                    <h2>Where Every Scent Tells a Story</h2>
+                    <p>Scentimental was born from a simple yet profound belief: fragrance is more than just a scent—it's a time capsule, an emotional trigger, a silent storyteller.</p>
+                    <p>Founded in 2025 by five passionate college students who shared a love for perfumery and storytelling, Scentimental began as a dream to create fragrances that capture the essence of human emotion and memory.</p>
+                    <p>Our name combines "scent" with "sentimental," reflecting our mission to create perfumes that evoke deep emotional connections. Each bottle contains not just fragrance, but a preserved moment, a captured feeling, a whispered secret.</p>
+                    <div style="margin-top: 30px;">
+                        <a href="shop.html" class="btn btn-primary">Shop Our Scents</a>
+                        <a href="customize.html" class="btn btn-secondary" style="margin-left: 15px;">Create Your Story</a>
+                    </div>
+                </div>
+                <div class="story-image">
+                    <div class="story-image-placeholder">
+                        <i class="fas fa-heart" style="font-size: 4rem; color: var(--gold); margin-bottom: 20px;"></i>
+                        <h3 style="color: var(--chocolate);">Our Founding Team</h3>
+                        <p style="color: var(--brown); margin-top: 10px;">Five friends, one vision</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission & Values -->
+    <section class="mission-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Mission & Values</h2>
+                <p class="section-subtitle">The principles that guide everything we do</p>
+            </div>
+            
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Emotional Connection</h3>
+                    <p>We believe fragrance should evoke emotions and memories, creating personal connections that last beyond the scent.</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Natural Excellence</h3>
+                    <p>We use only premium natural ingredients, ethically sourced from sustainable partners worldwide.</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <h3>Artisan Craftsmanship</h3>
+                    <p>Every bottle is hand-crafted with meticulous attention to detail, combining tradition with innovation.</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Personal Expression</h3>
+                    <p>We celebrate individuality through customizable scents that tell your unique story and personality.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Meet Our Founders</h2>
+                <p class="section-subtitle">The passionate team behind Scentimental</p>
+            </div>
+            
+            <div class="team-grid">
+                <!-- Founder 1 - Alyssa Mae Bautista -->
+                <div class="team-member-card">
+                    <div class="team-member-image">
+                        <img src="images/Bautista.jpg" alt="Alyssa Mae Bautista" class="member-photo">
+                    </div>
+                    <div class="team-member-info">
+                        <h3>Alyssa Mae Bautista</h3>
+                        <p class="member-role">Creative Director & CEO</p>
+                        <p class="member-bio">With a background in fine arts and psychology, Alyssa leads the creative vision, ensuring every fragrance tells a compelling emotional story.</p>
+                        <div class="member-quote">
+                            <i class="fas fa-quote-left" style="color: var(--gold); margin-right: 5px;"></i>
+                            "Fragrance is the music of memory."
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Founder 2 - Hannah Dela Cruz -->
+                <div class="team-member-card">
+                    <div class="team-member-image">
+                        <img src="images/Dela-Cruz.jpg" alt="Hannah Dela Cruz" class="member-photo">
+                    </div>
+                    <div class="team-member-info">
+                        <h3>Hannah Dela Cruz</h3>
+                        <p class="member-role">Master Perfumer</p>
+                        <p class="member-bio">Chemistry graduate with specialized training in fragrance formulation. Creates the complex scent profiles that define Scentimental.</p>
+                        <div class="member-quote">
+                            <i class="fas fa-quote-left" style="color: var(--gold); margin-right: 5px;"></i>
+                            "Every note has a purpose, every blend a story."
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Founder 3 - Eliza Mae Gesem -->
+                <div class="team-member-card">
+                    <div class="team-member-image">
+                        <img src="images/Gesem.jpg" alt="Eliza Mae Gesem" class="member-photo">
+                    </div>
+                    <div class="team-member-info">
+                        <h3>Eliza Mae Gesem</h3>
+                        <p class="member-role">Brand Strategist</p>
+                        <p class="member-bio">Marketing student with a passion for brand storytelling. Builds emotional connections between scents and their stories.</p>
+                        <div class="member-quote">
+                            <i class="fas fa-quote-left" style="color: var(--gold); margin-right: 5px;"></i>
+                            "A brand is a promise, a scent is its delivery."
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Founder 4 - Kimberly Jane Sayat -->
+                <div class="team-member-card">
+                    <div class="team-member-image">
+                        <img src="images/Sayat.jpg" alt="Kimberly Jane Sayat" class="member-photo">
+                    </div>
+                    <div class="team-member-info">
+                        <h3>Kimberly Jane Sayat</h3>
+                        <p class="member-role">Operations Director</p>
+                        <p class="member-bio">Business administration major who ensures seamless production while maintaining our commitment to quality and sustainability.</p>
+                        <div class="member-quote">
+                            <i class="fas fa-quote-left" style="color: var(--gold); margin-right: 5px;"></i>
+                            "Precision in process, passion in product."
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Founder 5 - Tiffany Jane Segura -->
+                <div class="team-member-card">
+                    <div class="team-member-image">
+                        <img src="images/Segura.jpg" alt="Tiffany Jane Segura" class="member-photo">
+                    </div>
+                    <div class="team-member-info">
+                        <h3>Tiffany Jane Segura</h3>
+                        <p class="member-role">Customer Experience Lead</p>
+                        <p class="member-bio">Psychology student who ensures every customer interaction is memorable, gathering stories that inspire new creations.</p>
+                        <div class="member-quote">
+                            <i class="fas fa-quote-left" style="color: var(--gold); margin-right: 5px;"></i>
+                            "Every customer has a story worth bottling."
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="team-note" style="text-align: center; margin-top: 40px; padding: 20px; background: var(--light-gray); border-radius: 10px;">
+                <p style="color: var(--brown); font-style: italic;">"Five different backgrounds, one shared passion: to create fragrances that capture life's most meaningful moments."</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Philosophy Section -->
+    <section class="philosophy-section">
+        <div class="container">
+            <div class="philosophy-content">
+                <h2>Our Perfume Philosophy</h2>
+                <p class="section-subtitle" style="max-width: 800px; margin: 0 auto 50px;">Why we create fragrances differently</p>
+                
+                <div class="philosophy-grid">
+                    <div class="philosophy-point">
+                        <div class="point-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h3>Scent & Memory Science</h3>
+                        <p>We leverage the proven connection between scent and memory to create fragrances that preserve meaningful moments.</p>
+                    </div>
+                    
+                    <div class="philosophy-point">
+                        <div class="point-icon">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <h3>Accessible Luxury</h3>
+                        <p>Believing that emotional perfumery should be accessible to everyone, with prices starting at just ₱99.</p>
+                    </div>
+                    
+                    <div class="philosophy-point">
+                        <div class="point-icon">
+                            <i class="fas fa-hand-holding-heart"></i>
+                        </div>
+                        <h3>Filipino Inspiration</h3>
+                        <p>Drawing inspiration from Philippine landscapes, memories, and emotions to create uniquely local fragrances.</p>
+                    </div>
+                    
+                    <div class="philosophy-point">
+                        <div class="point-icon">
+                            <i class="fas fa-seedling"></i>
+                        </div>
+                        <h3>Sustainable Future</h3>
+                        <p>Committed to eco-friendly practices, from sustainable sourcing to recyclable packaging.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Showcase -->
+    <section class="product-showcase" style="padding: 80px 0; background: linear-gradient(135deg, var(--light-pink) 0%, var(--light-blue) 100%);">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Signature Collection</h2>
+                <p class="section-subtitle">The fragrances born from our story</p>
+            </div>
+            
+            <div class="mini-products-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 25px; max-width: 900px; margin: 0 auto;">
+                <div class="mini-product" style="text-align: center; background: var(--white); padding: 25px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+                    <div style="width: 60px; height: 60px; background: linear-gradient(135deg, #4a90e2, #7cb9ff); border-radius: 50%; margin: 0 auto 15px;"></div>
+                    <h4 style="color: var(--chocolate); margin-bottom: 5px;">Waves We Tamed</h4>
+                    <p style="color: var(--brown); font-size: 0.9rem;">Fresh & Aquatic</p>
+                </div>
+                
+                <div class="mini-product" style="text-align: center; background: var(--white); padding: 25px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+                    <div style="width: 60px; height: 60px; background: linear-gradient(135deg, #8b4513, #c19a6b); border-radius: 50%; margin: 0 auto 15px;"></div>
+                    <h4 style="color: var(--chocolate); margin-bottom: 5px;">Crown Legacy</h4>
+                    <p style="color: var(--brown); font-size: 0.9rem;">Woody & Musky</p>
+                </div>
+                
+                <div class="mini-product" style="text-align: center; background: var(--white); padding: 25px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+                    <div style="width: 60px; height: 60px; background: linear-gradient(135deg, #e8b4bc, #ffd6e0); border-radius: 50%; margin: 0 auto 15px;"></div>
+                    <h4 style="color: var(--chocolate); margin-bottom: 5px;">Velour Streets</h4>
+                    <p style="color: var(--brown); font-size: 0.9rem;">Floral & Powdery</p>
+                </div>
+                
+                <div class="mini-product" style="text-align: center; background: var(--white); padding: 25px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+                    <div style="width: 60px; height: 60px; background: linear-gradient(135deg, #d4af37, #ffec8b); border-radius: 50%; margin: 0 auto 15px;"></div>
+                    <h4 style="color: var(--chocolate); margin-bottom: 5px;">Velvet Bloom</h4>
+                    <p style="color: var(--brown); font-size: 0.9rem;">Fruity & Sensual</p>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="shop.html" class="btn btn-primary">Explore All 6 Scents</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="about-cta-section">
+        <div class="container">
+            <div class="about-cta-content">
+                <h2>Ready to Find Your Signature Scent?</h2>
+                <p>Discover the fragrance that tells your unique story, starting from just ₱99.</p>
+                <div class="cta-buttons">
+                    <a href="shop.html" class="btn btn-primary">Shop Signature Scents</a>
+                    <a href="customize.html" class="btn btn-secondary">Create Custom Scent</a>
+                    <a href="customer-service.html" class="btn btn-secondary" style="background: transparent; color: var(--gold); border: 2px solid var(--gold);">Visit Help Center</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-column">
+                    <h3>Scentimental</h3>
+                    <p class="footer-description">Creating fragrances that capture emotions, memories, and individuality. Each perfume tells a unique story worth remembering.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="shop.html"><i class="fas fa-chevron-right"></i> Shop All</a></li>
+                        <li><a href="customize.html"><i class="fas fa-chevron-right"></i> Customize</a></li>
+                        <li><a href="blog.html"><i class="fas fa-chevron-right"></i> Journal</a></li>
+                        <li><a href="about.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Help & Support</h3>
+                    <ul>
+                        <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact Us</a></li>
+                        <li><a href="customer-service.html"><i class="fas fa-headset"></i> Customer Service</a></li>
+                        <li><a href="customer-service.html#faq"><i class="fas fa-question-circle"></i> FAQ</a></li>
+                        <li><a href="customer-service.html#shipping"><i class="fas fa-shipping-fast"></i> Shipping Info</a></li>
+                        <li><a href="customer-service.html#returns"><i class="fas fa-exchange-alt"></i> Returns Policy</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Studio Info</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> <a href="mailto:hello@scentimental.com">hello@scentimental.com</a></li>
+                        <li><i class="fas fa-phone"></i> <a href="tel:+63281234567">(02) 8123-4567</a></li>
+                        <li><i class="fas fa-map-marker-alt"></i> Metro Manila, Philippines</li>
+                        <li><i class="fas fa-clock"></i> Mon-Sat: 9AM-6PM</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2026 Scentimental Perfume. All rights reserved. Crafted with passion in the Philippines.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        // About page specific JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            // Team member card hover effects
+            const teamCards = document.querySelectorAll('.team-member-card');
+            teamCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-10px)';
+                    this.style.boxShadow = '0 15px 35px rgba(0, 0, 0, 0.1)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                    this.style.boxShadow = '0 5px 15px rgba(0, 0, 0, 0.05)';
+                });
+            });
+            
+            // Value cards animation
+            const valueCards = document.querySelectorAll('.value-card');
+            const valueObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry, index) => {
+                    if (entry.isIntersecting) {
+                        setTimeout(() => {
+                            entry.target.style.opacity = '1';
+                            entry.target.style.transform = 'translateY(0)';
+                        }, index * 200);
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            valueCards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                card.style.transition = 'all 0.5s ease';
+                valueObserver.observe(card);
+            });
+            
+            // Mini product hover effects
+            const miniProducts = document.querySelectorAll('.mini-product');
+            miniProducts.forEach(product => {
+                product.addEventListener('mouseenter', function() {
+                    const colorCircle = this.querySelector('div');
+                    colorCircle.style.transform = 'scale(1.2)';
+                });
+                
+                product.addEventListener('mouseleave', function() {
+                    const colorCircle = this.querySelector('div');
+                    colorCircle.style.transform = 'scale(1)';
+                });
+            });
+            
+            // Add smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId !== '#') {
+                        const targetElement = document.querySelector(targetId);
+                        if (targetElement) {
+                            const headerHeight = document.querySelector('header').offsetHeight;
+                            const targetPosition = targetElement.offsetTop - headerHeight;
+                            
+                            window.scrollTo({
+                                top: targetPosition,
+                                behavior: 'smooth'
+                            });
+                        }
+                    }
+                });
+            });
+            
+            // Add error handling for team photos
+            const teamPhotos = document.querySelectorAll('.member-photo');
+            teamPhotos.forEach(photo => {
+                photo.onerror = function() {
+                    // If photo fails to load, create initials based on name
+                    const altText = this.alt || '';
+                    const nameParts = altText.split(' ');
+                    let initials = '';
+                    
+                    if (nameParts.length >= 2) {
+                        initials = nameParts[0].charAt(0) + nameParts[nameParts.length - 1].charAt(0);
+                    } else if (nameParts.length === 1) {
+                        initials = nameParts[0].charAt(0);
+                    } else {
+                        initials = '??';
+                    }
+                    
+                    // Create initials element
+                    const initialsElement = document.createElement('div');
+                    initialsElement.className = 'member-initials';
+                    initialsElement.style.display = 'flex';
+                    initialsElement.style.alignItems = 'center';
+                    initialsElement.style.justifyContent = 'center';
+                    initialsElement.style.width = '100%';
+                    initialsElement.style.height = '100%';
+                    initialsElement.style.fontSize = '2.5rem';
+                    initialsElement.style.color = 'var(--cream)';
+                    initialsElement.style.fontWeight = '600';
+                    initialsElement.style.fontFamily = "'Cinzel', serif";
+                    initialsElement.style.background = 'linear-gradient(135deg, var(--gold), var(--rich-gold))';
+                    initialsElement.textContent = initials;
+                    
+                    // Replace broken image with initials
+                    this.parentElement.appendChild(initialsElement);
+                    this.style.display = 'none';
+                };
+            });
+        });
+    </script>
+</body>
+</html>
